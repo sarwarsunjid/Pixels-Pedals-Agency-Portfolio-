@@ -1,5 +1,6 @@
-import SoftwarePortfolio from '@/components/software-portfolio';
+import HomePage from '@/components/pages/HomePage';
 
-export default function HomePage() {
-  return <SoftwarePortfolio />;
+export default function Page() {
+  return <HomePage />;
 }
+

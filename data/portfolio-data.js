@@ -1,3 +1,14 @@
+import {
+  Layers,
+  Code2,
+  Globe,
+  Bike,
+  Trees,
+  Compass,
+  Terminal,
+  Cpu,
+  Workflow,
+} from 'lucide-react';
 export const SERVICES_DATA = [
   {
     id: 'web-design',

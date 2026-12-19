@@ -16,7 +16,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
             <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121A17] border border-[#24342E]">
               <span className="w-2 h-2 rounded-full bg-[#B8F34D] animate-pulse" />
               <span className="text-xs font-mono tracking-wider text-[#D5DDD8]">
-                PIXPEDAL.COM • BOOKING Q1/Q2 STUDIO PARTNERSHIPS
+                PIXPEDAL.COM • LET'S BUILD SOMETHING GREAT  
               </span>
             </div>
 
