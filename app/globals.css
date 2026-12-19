@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0B0F0E; color: #F3F1EC; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #B8F34D; color: #0B0F0E; }
