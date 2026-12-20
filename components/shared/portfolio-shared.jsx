@@ -1,5 +1,11 @@
 'use client';
 
+// import {
+//   InteractiveOrbitalGraphic,
+//   ServicesTicker,
+//   BeyondTheScreenSection
+// } from '@/components/shared/portfolio-shared';
+
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Compass, Code2, Bike, Trees, ArrowUpRight, ArrowRight, Sparkles, Layers, Cpu, Globe, CheckCircle2, AlertCircle, Menu, X, Terminal, Mountain, Clock, MapPin, Mail, ChevronRight, Sliders, Activity, Gauge, BookOpen, Send, ExternalLink, Filter, Sun, Wind, Zap, ShieldCheck, Workflow } from 'lucide-react';
 import { SERVICES_DATA, PORTFOLIO_PROJECTS, JOURNAL_POSTS, RIDE_LOGS, TICKER_ITEMS } from '@/data/portfolio-data';
@@ -159,32 +165,34 @@ function InteractiveOrbitalGraphic() {
     setMouse({ x: 0, y: 0 });
   };
 
-  const satellites = [
-    {
-      id: 'pixels',
-      label: 'PIXELS // UI & NEXT.JS',
-      metric: '99+ CWV',
-      color: '#B8F34D',
-      posClass: 'top-4 left-2 sm:left-6',
-      factor: 18
-    },
-    {
-      id: 'pedals',
-      label: 'PEDALS // 88 RPM CADENCE',
-      metric: '1,340M ELEV',
-      color: '#E58C4A',
-      posClass: 'bottom-8 right-2 sm:right-4',
-      factor: -22
-    },
-    {
-      id: 'craft',
-      label: 'LARAVEL & WORDPRESS',
-      metric: 'CLEAN ARCH',
-      color: '#6EE7B7',
-      posClass: 'top-14 right-0 sm:right-2',
-      factor: 14
-    }
-  ];
+  
+const satellites = [
+  {
+    id: 'pixels',
+    label: 'PIXELS // WORDPRESS & NEXT.JS',
+    metric: 'DIGITAL EXPERIENCES',
+    color: '#B8F34D',
+    posClass: 'top-4 left-2 sm:left-6',
+    factor: 18
+  },
+  {
+    id: 'pedals',
+    label: 'PEDALS // ROAD EXPLORATION',
+    metric: 'RIDE • DISCOVER • REPEAT',
+    color: '#E58C4A',
+    posClass: 'bottom-8 right-2 sm:right-4',
+    factor: -22
+  },
+  {
+    id: 'craft',
+    label: 'LARAVEL & PHP',
+    metric: 'CLEAN ARCHITECTURE',
+    color: '#6EE7B7',
+    posClass: 'top-14 right-0 sm:right-2',
+    factor: 14
+  }
+];
+
 
   const bearing = Math.round(((Math.atan2(mouse.y, mouse.x) * 180) / Math.PI + 360) % 360);
 
@@ -434,10 +442,10 @@ function InteractiveOrbitalGraphic() {
       </div>
 
       {/* Interactive Cursor Hint */}
-      <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#121A17] border border-[#22302B] text-[11px] font-mono text-[#8B9992] flex items-center gap-2 whitespace-nowrap">
+      {/* <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-[#121A17] border border-[#22302B] text-[11px] font-mono text-[#8B9992] flex items-center gap-2 whitespace-nowrap">
         <Compass className="w-3.5 h-3.5 text-[#B8F34D]" />
         <span>Move cursor to tilt orbital telemetry</span>
-      </div>
+      </div> */}
     </div>
   );
 }

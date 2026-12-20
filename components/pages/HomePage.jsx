@@ -16,7 +16,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
             <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#121A17] border border-[#24342E]">
               <span className="w-2 h-2 rounded-full bg-[#B8F34D] animate-pulse" />
               <span className="text-xs font-mono tracking-wider text-[#D5DDD8]">
-                PIXPEDAL.COM • LET'S BUILD SOMETHING GREAT  
+                PIXPEDAL.COM • LET'S BUILD SOMETHING GREAT 
               </span>
             </div>
 
@@ -30,7 +30,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
             </h1>
 
             <p className="text-base sm:text-lg text-[#A7B2AC] max-w-2xl leading-relaxed">
-              Not a high-volume agency assembly line. <strong className="text-[#F3F1EC]">Pixels &amp; Pedals</strong> blends thoughtful interface design, zero-bloat WordPress publishing, and endurance-grade Laravel engineering—fueled by open roads and quiet nature trails.
+              Built on curiosity, creativity, and a love for exploration. <strong className="text-[#F3F1EC]">Pixels &amp; Pedals</strong> is an independent creative digital studio crafting thoughtful experiences, solving meaningful problems, and bringing ideas to life beyond conventional boundaries.
             </p>
 
             {/* Primary CTAs */}
@@ -54,19 +54,19 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
             </div>
 
             {/* Studio Coordinates & Pillars Bar */}
-            <div className="pt-6 grid grid-cols-3 gap-4 max-w-lg border-t border-[#1D2824]">
+            <div className="pt-6 max-w-full border-t border-[#1D2824]">
               <div>
                 <p className="text-xs font-mono text-[#8A9791]">CORE CRAFT</p>
-                <p className="text-sm font-medium text-[#F3F1EC] mt-0.5">Design • WP • Laravel</p>
+                <p className="text-sm font-medium text-[#F3F1EC] mt-0.5">Design • Code • Innovation</p>
               </div>
-              <div>
+              {/* <div>
                 <p className="text-xs font-mono text-[#8A9791]">PACE</p>
                 <p className="text-sm font-medium text-[#F3F1EC] mt-0.5">Intentional &amp; Direct</p>
-              </div>
-              <div>
+              </div> */}
+              {/* <div>
                 <p className="text-xs font-mono text-[#8A9791]">CADENCE</p>
                 <p className="text-sm font-medium text-[#B8F34D] mt-0.5">99+ Web Vitals</p>
-              </div>
+              </div> */}
             </div>
           </div>
 
