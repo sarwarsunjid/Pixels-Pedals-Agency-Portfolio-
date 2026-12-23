@@ -2992,7 +2992,7 @@ export default function App() {
                 </span>
               </div>
               <p className="text-sm text-[#9AA69F] max-w-sm leading-relaxed">
-                A Creative Digital Studio for the Web, Built Around Curiosity and Exploration. Crafting expressive interfaces, clean WordPress systems, and resilient Laravel applications.
+                A Creative Digital Studio Building Thoughtful Digital Experiences. Designing expressive interfaces, developing scalable web applications, and crafting digital solutions that bring ideas to life.
               </p>
               <p className="text-xs font-mono text-[#B8F34D]">
                 pixpedal.com // hello@pixpedal.com
@@ -3019,9 +3019,9 @@ export default function App() {
               <p className="text-xs font-mono uppercase tracking-widest text-[#7E8C85] mb-3">
                 Disciplines &amp; Trailheads
               </p>
-              <p className="text-sm text-[#B7C2BC]">Bespoke Web Design &amp; UI Systems</p>
-              <p className="text-sm text-[#B7C2BC]">Custom Block &amp; Headless WordPress</p>
-              <p className="text-sm text-[#B7C2BC]">Laravel Web Applications &amp; APIs</p>
+              <p className="text-sm text-[#B7C2BC]">Digital Product &amp; Interface Design</p>
+              <p className="text-sm text-[#B7C2BC]">Web Development &amp; Engineering</p>
+              <p className="text-sm text-[#B7C2BC]">Custom Digital Solutions &amp; Integrations</p>
               <div className="pt-3 flex items-center gap-3 text-xs font-mono text-[#8B9891]">
                 <span className="px-2.5 py-1 rounded-md bg-[#111916] border border-[#1F2D28]">
                   GitHub
@@ -3038,7 +3038,7 @@ export default function App() {
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#7C8A83]">
             <p>© {new Date().getFullYear()} Pixels &amp; Pedals Studio (pixpedal.com). All rights reserved.</p>
-            <p>Crafted with curiosity, clean code &amp; steady cadence.</p>
+            <p>Built with curiosity, thoughtful design &amp; purposeful engineering.</p>
           </div>
         </div>
       </footer>
