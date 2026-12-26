@@ -196,6 +196,7 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'pine-and-press',
     title: 'Pine & Press Quarterly',
+    image: '/images/portfolio/placeholder-image.png',
     category: 'WordPress',
     secondaryTag: 'Custom Gutenberg System',
     year: '2026',
@@ -218,6 +219,7 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'kestrel-packs',
     title: 'Kestrel Ultralight Gear',
+    image: '/images/portfolio/placeholder-image.png',
     category: 'Web Design',
     secondaryTag: 'Design System & Flagship',
     year: '2025',
@@ -240,6 +242,7 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'verdant-grid',
     title: 'Verdant Carbon Ledger',
+    image: '/images/portfolio/placeholder-image.png',
     category: 'Laravel',
     secondaryTag: 'SaaS Portal & API',
     year: '2025',
@@ -262,6 +265,7 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'solstice-roasters',
     title: 'Solstice Field Coffee',
+    image: '/images/portfolio/placeholder-image.png',
     category: 'WordPress',
     secondaryTag: 'Headless WP + Woo',
     year: '2025',
@@ -284,6 +288,7 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'cadence-ui',
     title: 'Cadence Design System',
+    image: '/images/portfolio/placeholder-image.png',
     category: 'Web Design',
     secondaryTag: 'Multi-Brand UI Kit',
     year: '2026',
