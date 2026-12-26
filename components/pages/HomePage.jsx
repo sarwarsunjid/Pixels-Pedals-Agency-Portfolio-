@@ -447,14 +447,18 @@ const RIDE_LOGS = [
 ];
 
 const TICKER_ITEMS = [
-  'Creative Web Design',
-  'Custom WordPress Engineering',
-  'Laravel Web Applications',
-  'Interactive Design Systems',
-  'Core Web Vitals & Speed',
-  'Curiosity-Driven Craft',
+  'Digital Experience Design',
+  'Custom Web Development',
+  'Frontend Engineering',
+  'Backend Architecture',
+  'Interactive UI Systems',
+  'Performance & Technical SEO',
+  'Creative Digital Solutions',
+  'Website Maintenance & Support',
+  'Scalable Web Applications',
+  'Purposeful Design & Engineering',
   'Open Roads & Clean Code',
-  'Next.js & Headless CMS'
+  'Curiosity-Driven Craft'
 ];
 
 // ============================================================================
@@ -2089,22 +2093,22 @@ function ServicesPage({ onNavigate }) {
     {
       step: '01',
       title: 'Reconnaissance & Route Mapping',
-      desc: 'We unpack your audience, content bottlenecks, and technical constraints—establishing clear success telemetry before drawing a single pixel.'
+      desc: 'We explore your business goals, audience needs, content structure, and technical requirements, defining the project scope, technology direction, and measurable success criteria before drawing a single pixel.'
     },
     {
       step: '02',
       title: 'Editorial Direction & Interactive Prototypes',
-      desc: 'Collaborative Figma explorations focusing on typography, real copy, component tokens, and tactile motion.'
+      desc: 'We shape ideas into engaging digital experiences through thoughtful UX, creative direction, interactive prototypes, and responsive design systems, ensuring clarity, usability, and consistency before development begins.'
     },
     {
       step: '03',
       title: 'Clean-Cadence Engineering',
-      desc: 'Whether custom Gutenberg blocks, Next.js frontends, or tested Laravel domain architectures—built cleanly in version-controlled milestones.'
+      desc: 'We transform approved designs and project requirements into reliable, scalable digital solutions, combining modern development practices, clean architecture, reusable components, seamless integrations, and structured, version-controlled engineering.'
     },
     {
       step: '04',
       title: 'Summit Check, Launch & Stewardship',
-      desc: 'Core Web Vitals verification, accessibility checks, editor training videos, and calm post-launch support.'
+      desc: 'We refine every detail through comprehensive testing, performance optimization, technical SEO, and quality assurance, ensuring a smooth production launch, seamless handover, and reliable ongoing maintenance and technical support.'
     }
   ];
 
