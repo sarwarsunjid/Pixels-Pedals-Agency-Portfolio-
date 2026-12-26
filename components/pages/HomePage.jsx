@@ -172,15 +172,16 @@ const SERVICES_DATA = [
 const PORTFOLIO_PROJECTS = [
   {
     id: 'velotrail-atlas',
-    title: 'VeloTrail Atlas',
+    title: 'MedhaBase | School ERP & Academic Management Platform',
+    image: 'https://myadmin.makgr.com/uploads/project/zowbOFneYCQuLwlkGa1HnTKxrVWNlKcoWVmRrJjK.jpg',
     category: 'Laravel',
     secondaryTag: 'Next.js + Map Telemetry',
     year: '2026',
-    client: 'VeloTrail Collective (Zurich / Remote)',
+    // client: 'VeloTrail Collective (Zurich / Remote)',
     url: 'velotrail.example.com',
     accent: '#B8F34D',
     summary:
-      'A community-curated gravel & bikepacking route platform featuring GPX elevation parsing, surface ratios, and offline field notes.',
+      'MedhaBase is a comprehensive School Management ERP designed to simplify and centralize academic, administrative, financial, and HR operations.',
     challenge:
       'Riders needed an intuitive platform capable of ingesting 40,000+ raw GPX files, calculating real-time climb gradients, and serving interactive elevation maps under 300ms.',
     architecture:
@@ -198,7 +199,7 @@ const PORTFOLIO_PROJECTS = [
     category: 'WordPress',
     secondaryTag: 'Custom Gutenberg System',
     year: '2026',
-    client: 'Pine & Press Independent Journal',
+    // client: 'Pine & Press Independent Journal',
     url: 'pineandpress.example.com',
     accent: '#E58C4A',
     summary:
@@ -220,7 +221,7 @@ const PORTFOLIO_PROJECTS = [
     category: 'Web Design',
     secondaryTag: 'Design System & Flagship',
     year: '2025',
-    client: 'Kestrel Carry Co.',
+    // client: 'Kestrel Carry Co.',
     url: 'kestrelgear.example.com',
     accent: '#6EE7B7',
     summary:
@@ -264,7 +265,7 @@ const PORTFOLIO_PROJECTS = [
     category: 'WordPress',
     secondaryTag: 'Headless WP + Woo',
     year: '2025',
-    client: 'Solstice Micro-Roastery',
+    // client: 'Solstice Micro-Roastery',
     url: 'solsticecoffee.example.com',
     accent: '#E58C4A',
     summary:
@@ -868,6 +869,7 @@ const satellites = [
             </text>
           </g>
         </svg>
+        
 
         {/* Interactive Floating Telemetry Pills */}
         {satellites.map((sat) => (
@@ -1894,7 +1896,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                 }}
               >
                 {/* Decorative Grid & Telemetry Lines */}
-                <svg
+                {/* <svg
                   viewBox="0 0 400 180"
                   className="absolute inset-0 w-full h-full opacity-35 group-hover:scale-105 transition-transform duration-500"
                 >
@@ -1921,8 +1923,15 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                     stroke={project.accent}
                     strokeWidth="2"
                   />
-                </svg>
-
+                </svg> */}
+                {/* Project Image */}
+                <div className="absolute inset-0 overflow-hidden">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
                 <div className="relative z-10 flex items-center justify-between">
                   <span
                     className="px-3 py-1 rounded-full text-xs font-mono font-semibold text-[#0B0F0E]"
@@ -1938,9 +1947,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                 <div className="relative z-10 flex items-end justify-between">
                   <div>
                     <p className="text-xs font-mono text-[#B7C2BC]">{project.client}</p>
-                    <h3 className="text-2xl font-semibold text-[#F3F1EC] mt-0.5">
-                      {project.title}
-                    </h3>
+                    
                   </div>
                   <span className="w-10 h-10 rounded-full bg-[#0B0F0E]/80 border border-white/15 flex items-center justify-center text-[#F3F1EC] group-hover:bg-[#B8F34D] group-hover:text-[#0B0F0E] transition-colors">
                     <ArrowUpRight className="w-4 h-4" />
@@ -1950,6 +1957,9 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
 
               {/* Project Body */}
               <div className="p-6 sm:p-7">
+                <h3 className="text-2xl font-semibold text-[#F3F1EC] mt-0.5 mb-2">
+                      {project.title}
+                    </h3>
                 <p className="text-sm text-[#A9B5AF] leading-relaxed">
                   {project.summary}
                 </p>
