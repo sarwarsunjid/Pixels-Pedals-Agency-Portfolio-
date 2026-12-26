@@ -187,9 +187,9 @@ const PORTFOLIO_PROJECTS = [
     architecture:
       'Engineered a Laravel queue-driven geospatial pipeline backed by PostGIS and Redis, paired with a crisp Next.js frontend and custom interactive SVG elevation scrubber.',
     metrics: [
-      { label: 'Route Load Time', value: '210ms' },
-      { label: 'Indexed Gravel KM', value: '184,000 km' },
-      { label: 'Active Riders', value: '32k / mo' }
+      // { label: 'Route Load Time', value: '210ms' },
+      // { label: 'Indexed Gravel KM', value: '184,000 km' },
+      // { label: 'Active Riders', value: '32k / mo' }
     ],
     palette: ['#0E1714', '#1A2D25', '#B8F34D']
   },
@@ -210,9 +210,9 @@ const PORTFOLIO_PROJECTS = [
     architecture:
       'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
     metrics: [
-      { label: 'Lighthouse Perf', value: '99 / 100' },
-      { label: 'Page Weight Drop', value: '-84%' },
-      { label: 'Avg. Read Duration', value: '6m 42s' }
+      // { label: 'Lighthouse Perf', value: '99 / 100' },
+      // { label: 'Page Weight Drop', value: '-84%' },
+      // { label: 'Avg. Read Duration', value: '6m 42s' }
     ],
     palette: ['#181512', '#2C221B', '#E58C4A']
   },
@@ -233,9 +233,9 @@ const PORTFOLIO_PROJECTS = [
     architecture:
       'Designed an interactive SVG frame-triangle fit guide, material macro-inspection cards, and a calm dark-mode aesthetic inspired by dawn trailheads.',
     metrics: [
-      { label: 'Sizing Return Drop', value: '-41%' },
-      { label: 'Conversion Lift', value: '+34%' },
-      { label: 'UI Components', value: '64 Tokens' }
+      // { label: 'Sizing Return Drop', value: '-41%' },
+      // { label: 'Conversion Lift', value: '+34%' },
+      // { label: 'UI Components', value: '64 Tokens' }
     ],
     palette: ['#0D1417', '#16282B', '#6EE7B7']
   },
@@ -256,9 +256,9 @@ const PORTFOLIO_PROJECTS = [
     architecture:
       'Built a multi-tenant Laravel 11 application with cryptographic audit trails, automated PDF impact dossiers, and clean real-time telemetry dashboards.',
     metrics: [
-      { label: 'Hectares Tracked', value: '48,500 ha' },
-      { label: 'API Uptime', value: '99.98%' },
-      { label: 'Report Generation', value: '1.4 sec' }
+      // { label: 'Hectares Tracked', value: '48,500 ha' },
+      // { label: 'API Uptime', value: '99.98%' },
+      // { label: 'Report Generation', value: '1.4 sec' }
     ],
     palette: ['#0F1912', '#1B3022', '#A3E635']
   },
@@ -279,9 +279,9 @@ const PORTFOLIO_PROJECTS = [
     architecture:
       'Decoupled WordPress editorial & batch logs into a Next.js storefront with instant harvest-lot lookup and tasting-note radar charts.',
     metrics: [
-      { label: 'Recurring Subs', value: '+52%' },
-      { label: 'TTFB Globally', value: '68ms' },
-      { label: 'Mobile Checkout', value: '+29%' }
+      // { label: 'Recurring Subs', value: '+52%' },
+      // { label: 'TTFB Globally', value: '68ms' },
+      // { label: 'Mobile Checkout', value: '+29%' }
     ],
     palette: ['#1A1410', '#332419', '#F59E0B']
   },
@@ -302,9 +302,9 @@ const PORTFOLIO_PROJECTS = [
     architecture:
       'Delivered a high-contrast outdoor-legible token architecture in Figma mirrored 1:1 with documented React components.',
     metrics: [
-      { label: 'Dev Velocity', value: '2.3x Faster' },
-      { label: 'Accessibility', value: 'AAA Core' },
-      { label: 'Product Surfaces', value: '4 Unified' }
+      // { label: 'Dev Velocity', value: '2.3x Faster' },
+      // { label: 'Accessibility', value: 'AAA Core' },
+      // { label: 'Product Surfaces', value: '4 Unified' }
     ],
     palette: ['#0B131A', '#162635', '#38BDF8']
   }
