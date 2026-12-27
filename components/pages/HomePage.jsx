@@ -197,7 +197,7 @@ const PORTFOLIO_PROJECTS = [
   {
     id: 'pine-and-press',
     title: 'BMW Pet Shop | E-commerce Platform for Pet Supplies',
-    image: '/images/portfolio/placeholder-image.png',
+    image: '/images/portfolio/bmw-pet-shop-project-snapshot.webp',
     category: 'WordPress',
     secondaryTag: 'Custom Gutenberg System',
     year: '2026',
