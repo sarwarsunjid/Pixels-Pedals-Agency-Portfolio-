@@ -182,11 +182,11 @@ const PORTFOLIO_PROJECTS = [
     accent: '#B8F34D',
     summary:
       'MedhaBase is a comprehensive School Management ERP designed to simplify and centralize academic, administrative, financial, and HR operations.',
-    challenge:
-      'Riders needed an intuitive platform capable of ingesting 40,000+ raw GPX files, calculating real-time climb gradients, and serving interactive elevation maps under 300ms.',
-    architecture:
-      'Engineered a Laravel queue-driven geospatial pipeline backed by PostGIS and Redis, paired with a crisp Next.js frontend and custom interactive SVG elevation scrubber.',
-    stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],
+    // challenge:
+    //   'Riders needed an intuitive platform capable of ingesting 40,000+ raw GPX files, calculating real-time climb gradients, and serving interactive elevation maps under 300ms.',
+    // architecture:
+    //   'Engineered a Laravel queue-driven geospatial pipeline backed by PostGIS and Redis, paired with a crisp Next.js frontend and custom interactive SVG elevation scrubber.',
+    stack: ['Laravel', 'PHP', 'MySQL', 'Blade', 'Bootstrap', 'JavaScript', 'HTML5', 'CSS3', 'jQuery', 'JSON', 'REST API'],
     //   metrics: [
     //   { label: 'Route Load Time', value: '210ms' },
     //   { label: 'Indexed Gravel KM', value: '184,000 km' },
@@ -196,7 +196,7 @@ const PORTFOLIO_PROJECTS = [
   },
   {
     id: 'pine-and-press',
-    title: 'Pine & Press Quarterly',
+    title: 'BMW Pet Shop | E-commerce Platform for Pet Supplies',
     image: '/images/portfolio/placeholder-image.png',
     category: 'WordPress',
     secondaryTag: 'Custom Gutenberg System',
@@ -205,12 +205,12 @@ const PORTFOLIO_PROJECTS = [
     url: 'pineandpress.example.com',
     accent: '#E58C4A',
     summary:
-      'An independent slow-journalism publication dedicated to ecology, craft, and alpine architecture—powered by a bespoke zero-plugin-bloat block theme.',
-    challenge:
-      'Their previous theme loaded 4.8MB of scripts per article and handcuffed editors to rigid layouts that stripped away the warmth of their print edition.',
-    architecture:
-      'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
-    stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],
+      'A WooCommerce-powered online pet store offering an intuitive shopping experience with organized product catalogs, easy navigation, and essential e-commerce functionality.',
+    // challenge:
+    //   'Their previous theme loaded 4.8MB of scripts per article and handcuffed editors to rigid layouts that stripped away the warmth of their print edition.',
+    // architecture:
+    //   'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
+    stack: ['WordPress', 'WooCommerce', 'PHP', 'Elementor', 'Besa Theme', 'Bootstrap', 'JavaScript', 'jQuery', 'Contact Form 7', 'YITH Wishlist', 'WOOF Filter', 'LiteSpeed Cache'],
     //   metrics: [
     //   { label: 'Lighthouse Perf', value: '99 / 100' },
     //   { label: 'Page Weight Drop', value: '-84%' },
@@ -230,10 +230,10 @@ const PORTFOLIO_PROJECTS = [
     accent: '#6EE7B7',
     summary:
       'Tactile digital flagship and interactive pack-volume configurator for a small-batch waterproof bikepacking bag maker.',
-    challenge:
-      'Translating technical ripstop fabrics, seam-welding craftsmanship, and frame-fit geometry into an online experience that minimized sizing returns.',
-    architecture:
-      'Designed an interactive SVG frame-triangle fit guide, material macro-inspection cards, and a calm dark-mode aesthetic inspired by dawn trailheads.',
+    // challenge:
+    //   'Translating technical ripstop fabrics, seam-welding craftsmanship, and frame-fit geometry into an online experience that minimized sizing returns.',
+    // architecture:
+    //   'Designed an interactive SVG frame-triangle fit guide, material macro-inspection cards, and a calm dark-mode aesthetic inspired by dawn trailheads.',
     stack: ['React', 'TypeScript', 'Tailwind CSS'],
     // metrics: [
     //   { label: 'Sizing Return Drop', value: '-41%' },
@@ -254,10 +254,10 @@ const PORTFOLIO_PROJECTS = [
     accent: '#B8F34D',
     summary:
       'Transparent watershed and reforestation verification portal connecting field sensors, satellite snapshots, and conservation sponsors.',
-    challenge:
-      'Enterprise sponsors struggled with opaque spreadsheets; field ecologists needed offline-tolerant data entry from remote mountain basins.',
-    architecture:
-      'Built a multi-tenant Laravel 11 application with cryptographic audit trails, automated PDF impact dossiers, and clean real-time telemetry dashboards.',
+    // challenge:
+    //    'Enterprise sponsors struggled with opaque spreadsheets; field ecologists needed offline-tolerant data entry from remote mountain basins.',
+    // architecture:
+    //   'Built a multi-tenant Laravel 11 application with cryptographic audit trails, automated PDF impact dossiers, and clean real-time telemetry dashboards.',
     stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],
     //   metrics: [
     //   { label: 'Hectares Tracked', value: '48,500 ha' },
@@ -278,10 +278,10 @@ const PORTFOLIO_PROJECTS = [
     accent: '#E58C4A',
     summary:
       'Story-driven commerce and roast-batch traceability platform pairing headless WordPress storytelling with frictionless subscriptions.',
-    challenge:
-      'Subscription management felt clinical and slow, disconnected from the origin stories of high-altitude smallholder farms.',
-    architecture:
-      'Decoupled WordPress editorial & batch logs into a Next.js storefront with instant harvest-lot lookup and tasting-note radar charts.',
+    // challenge:
+    //   'Subscription management felt clinical and slow, disconnected from the origin stories of high-altitude smallholder farms.',
+    // architecture:
+    //   'Decoupled WordPress editorial & batch logs into a Next.js storefront with instant harvest-lot lookup and tasting-note radar charts.',
     stack: ['WordPress', 'PHP', 'MySQL', 'Next.js', 'REST API'],
     // metrics: [
     //   { label: 'Recurring Subs', value: '+52%' },
@@ -302,10 +302,10 @@ const PORTFOLIO_PROJECTS = [
     accent: '#38BDF8',
     summary:
       'Unified accessible design language spanning commuter e-bike companion apps, dealer portals, and public web experiences.',
-    challenge:
-      'Four engineering squads were shipping fragmented interfaces with inconsistent typography, contrast issues in bright sunlight, and duplicated CSS.',
-    architecture:
-      'Delivered a high-contrast outdoor-legible token architecture in Figma mirrored 1:1 with documented React components.',
+    // challenge:
+    //   'Four engineering squads were shipping fragmented interfaces with inconsistent typography, contrast issues in bright sunlight, and duplicated CSS.',
+    // architecture:
+    //   'Delivered a high-contrast outdoor-legible token architecture in Figma mirrored 1:1 with documented React components.',
     stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],  
     // metrics: [
     //   { label: 'Dev Velocity', value: '2.3x Faster' },
@@ -1257,18 +1257,18 @@ function ProjectModal({ project, onClose, onInquire }) {
             </h4>
             <p>{project.summary}</p>
           </div>
-          <div>
+          {/* <div>
             <h4 className="text-xs font-mono uppercase tracking-widest text-[#E58C4A] mb-2">
               The Challenge
             </h4>
             <p>{project.challenge}</p>
-          </div>
-          <div>
+          </div> */}
+          {/* <div>
             <h4 className="text-xs font-mono uppercase tracking-widest text-[#B8F34D] mb-2">
               Studio Architecture &amp; Craft
             </h4>
             <p>{project.architecture}</p>
-          </div>
+          </div> */}
         </div>
 
         <div className="mt-8 pt-6 border-t border-[#202E29] flex flex-wrap items-center justify-between gap-4">
@@ -1979,7 +1979,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                 {/* Technology Stack */}
                 {project.stack?.length > 0 && (
                   <div className="mt-5">
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#B8F34D] mb-2">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#B8F34D] mb-2 mt-3 pt-5 pb-2 border-t border-[#293A34]">
                       Technology Stack
                     </p>
 
@@ -2812,11 +2812,53 @@ export default function App() {
     { id: 'contact', label: 'Contact', path: '/contact' }
   ];
 
+  // Navigate between menu pages and add each page to browser history.
   const navigateTo = (pageId) => {
-    setCurrentPage(pageId);
+    const target = navItems.find((item) => item.id === pageId);
+
+    if (!target) return;
+
     setMobileMenuOpen(false);
+
+    if (pageId === currentPage) return;
+
+    window.history.pushState({ page: pageId }, '', target.path);
+    setCurrentPage(pageId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  // Keep the custom page state synchronized with browser Back / Forward.
+  useEffect(() => {
+    const initialPage =
+      navItems.find((item) => item.path === window.location.pathname) || navItems[0];
+
+    window.history.replaceState(
+      { ...window.history.state, page: initialPage.id },
+      '',
+      initialPage.path
+    );
+    setCurrentPage(initialPage.id);
+
+    const handlePopState = (event) => {
+      const pageFromState = event.state?.page;
+      const pageFromPath = navItems.find(
+        (item) => item.path === window.location.pathname
+      )?.id;
+      const nextPage = pageFromState || pageFromPath || 'home';
+
+      setCurrentPage(nextPage);
+      setMobileMenuOpen(false);
+      setSelectedProject(null);
+      setSelectedPost(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, []);
 
   // Lock background scroll when mobile menu or modal is open
   useEffect(() => {
