@@ -186,11 +186,12 @@ const PORTFOLIO_PROJECTS = [
       'Riders needed an intuitive platform capable of ingesting 40,000+ raw GPX files, calculating real-time climb gradients, and serving interactive elevation maps under 300ms.',
     architecture:
       'Engineered a Laravel queue-driven geospatial pipeline backed by PostGIS and Redis, paired with a crisp Next.js frontend and custom interactive SVG elevation scrubber.',
-    metrics: [
-      // { label: 'Route Load Time', value: '210ms' },
-      // { label: 'Indexed Gravel KM', value: '184,000 km' },
-      // { label: 'Active Riders', value: '32k / mo' }
-    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],
+    //   metrics: [
+    //   { label: 'Route Load Time', value: '210ms' },
+    //   { label: 'Indexed Gravel KM', value: '184,000 km' },
+    //   { label: 'Active Riders', value: '32k / mo' }
+    // ],
     palette: ['#0E1714', '#1A2D25', '#B8F34D']
   },
   {
@@ -209,11 +210,12 @@ const PORTFOLIO_PROJECTS = [
       'Their previous theme loaded 4.8MB of scripts per article and handcuffed editors to rigid layouts that stripped away the warmth of their print edition.',
     architecture:
       'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
-    metrics: [
-      // { label: 'Lighthouse Perf', value: '99 / 100' },
-      // { label: 'Page Weight Drop', value: '-84%' },
-      // { label: 'Avg. Read Duration', value: '6m 42s' }
-    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],
+    //   metrics: [
+    //   { label: 'Lighthouse Perf', value: '99 / 100' },
+    //   { label: 'Page Weight Drop', value: '-84%' },
+    //   { label: 'Avg. Read Duration', value: '6m 42s' }
+    // ],
     palette: ['#181512', '#2C221B', '#E58C4A']
   },
   {
@@ -232,11 +234,12 @@ const PORTFOLIO_PROJECTS = [
       'Translating technical ripstop fabrics, seam-welding craftsmanship, and frame-fit geometry into an online experience that minimized sizing returns.',
     architecture:
       'Designed an interactive SVG frame-triangle fit guide, material macro-inspection cards, and a calm dark-mode aesthetic inspired by dawn trailheads.',
-    metrics: [
-      // { label: 'Sizing Return Drop', value: '-41%' },
-      // { label: 'Conversion Lift', value: '+34%' },
-      // { label: 'UI Components', value: '64 Tokens' }
-    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS'],
+    // metrics: [
+    //   { label: 'Sizing Return Drop', value: '-41%' },
+    //   { label: 'Conversion Lift', value: '+34%' },
+    //   { label: 'UI Components', value: '64 Tokens' }
+    // ],
     palette: ['#0D1417', '#16282B', '#6EE7B7']
   },
   {
@@ -246,7 +249,7 @@ const PORTFOLIO_PROJECTS = [
     category: 'Laravel',
     secondaryTag: 'SaaS Portal & API',
     year: '2025',
-    client: 'Verdant Reforestation Labs',
+    // client: 'Verdant Reforestation Labs',
     url: 'verdantledger.example.com',
     accent: '#B8F34D',
     summary:
@@ -255,11 +258,12 @@ const PORTFOLIO_PROJECTS = [
       'Enterprise sponsors struggled with opaque spreadsheets; field ecologists needed offline-tolerant data entry from remote mountain basins.',
     architecture:
       'Built a multi-tenant Laravel 11 application with cryptographic audit trails, automated PDF impact dossiers, and clean real-time telemetry dashboards.',
-    metrics: [
-      // { label: 'Hectares Tracked', value: '48,500 ha' },
-      // { label: 'API Uptime', value: '99.98%' },
-      // { label: 'Report Generation', value: '1.4 sec' }
-    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],
+    //   metrics: [
+    //   { label: 'Hectares Tracked', value: '48,500 ha' },
+    //   { label: 'API Uptime', value: '99.98%' },
+    //   { label: 'Report Generation', value: '1.4 sec' }
+    // ],
     palette: ['#0F1912', '#1B3022', '#A3E635']
   },
   {
@@ -278,11 +282,12 @@ const PORTFOLIO_PROJECTS = [
       'Subscription management felt clinical and slow, disconnected from the origin stories of high-altitude smallholder farms.',
     architecture:
       'Decoupled WordPress editorial & batch logs into a Next.js storefront with instant harvest-lot lookup and tasting-note radar charts.',
-    metrics: [
-      // { label: 'Recurring Subs', value: '+52%' },
-      // { label: 'TTFB Globally', value: '68ms' },
-      // { label: 'Mobile Checkout', value: '+29%' }
-    ],
+    stack: ['WordPress', 'PHP', 'MySQL', 'Next.js', 'REST API'],
+    // metrics: [
+    //   { label: 'Recurring Subs', value: '+52%' },
+    //   { label: 'TTFB Globally', value: '68ms' },
+    //   { label: 'Mobile Checkout', value: '+29%' }
+    // ],
     palette: ['#1A1410', '#332419', '#F59E0B']
   },
   {
@@ -301,11 +306,12 @@ const PORTFOLIO_PROJECTS = [
       'Four engineering squads were shipping fragmented interfaces with inconsistent typography, contrast issues in bright sunlight, and duplicated CSS.',
     architecture:
       'Delivered a high-contrast outdoor-legible token architecture in Figma mirrored 1:1 with documented React components.',
-    metrics: [
-      // { label: 'Dev Velocity', value: '2.3x Faster' },
-      // { label: 'Accessibility', value: 'AAA Core' },
-      // { label: 'Product Surfaces', value: '4 Unified' }
-    ],
+    stack: ['Laravel', 'PHP', 'MySQL', 'Next.js', 'REST API'],  
+    // metrics: [
+    //   { label: 'Dev Velocity', value: '2.3x Faster' },
+    //   { label: 'Accessibility', value: 'AAA Core' },
+    //   { label: 'Product Surfaces', value: '4 Unified' }
+    // ],
     palette: ['#0B131A', '#162635', '#38BDF8']
   }
 ];
@@ -1211,8 +1217,9 @@ function ProjectModal({ project, onClose, onInquire }) {
             </div>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               {project.title}
+              
             </h3>
-            <p className="text-sm text-[#9AA69F] mt-1">Partner: {project.client}</p>
+            {/* <p className="text-sm text-[#9AA69F] mt-1">Partner: {project.client}</p> */}
           </div>
           <button
             type="button"
@@ -1225,7 +1232,7 @@ function ProjectModal({ project, onClose, onInquire }) {
         </div>
 
         {/* Metrics Banner */}
-        <div className="grid grid-cols-3 gap-3 my-6">
+        {/* <div className="grid grid-cols-3 gap-3 my-6">
           {project.metrics.map((m, i) => (
             <div
               key={i}
@@ -1240,11 +1247,12 @@ function ProjectModal({ project, onClose, onInquire }) {
               <p className="text-xs text-[#9AA69F] mt-1">{m.label}</p>
             </div>
           ))}
-        </div>
+          
+        </div> */}
 
         <div className="space-y-6 text-sm sm:text-base text-[#C6CFC9] leading-relaxed">
           <div>
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[#8E9C95] mb-2">
+            <h4 className="text-xs font-mono uppercase tracking-widest text-[#8E9C95] mt-5 mb-2">
               Overview
             </h4>
             <p>{project.summary}</p>
@@ -1968,7 +1976,27 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                 <p className="text-sm text-[#A9B5AF] leading-relaxed">
                   {project.summary}
                 </p>
-                <div className="mt-5 pt-4 border-t border-[#1D2A25] grid grid-cols-3 gap-2">
+                {/* Technology Stack */}
+                {project.stack?.length > 0 && (
+                  <div className="mt-5">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#B8F34D] mb-2">
+                      Technology Stack
+                    </p>
+
+                    <div className="flex flex-wrap gap-2">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2.5 py-1 rounded-md text-[11px] font-mono
+                          bg-[#18221E] border border-[#293A34] text-[#A9B5AF]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {/* <div className="mt-5 pt-4 border-t border-[#1D2A25] grid grid-cols-3 gap-2">
                   {project.metrics.map((m, idx) => (
                     <div key={idx}>
                       <p className="text-sm sm:text-base font-mono font-semibold text-[#F3F1EC]">
@@ -1977,7 +2005,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                       <p className="text-[11px] text-[#88968F]">{m.label}</p>
                     </div>
                   ))}
-                </div>
+                </div> */}
               </div>
             </div>
           ))}
@@ -2392,13 +2420,13 @@ function PortfolioPage({ onSelectProject, onNavigate }) {
             <div className="px-6 pb-6 pt-4 border-t border-[#1C2924] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#88958E]">
-                  {project.metrics[0].label}
+                  {/* {project.metrics[0].label} */}
                 </span>
                 <p
                   className="text-sm font-mono font-bold"
                   style={{ color: project.accent }}
                 >
-                  {project.metrics[0].value}
+                  {/* {project.metrics[0].value} */}
                 </p>
               </div>
               <span className="text-xs font-mono text-[#D6DDD9] group-hover:text-[#B8F34D] inline-flex items-center gap-1">
