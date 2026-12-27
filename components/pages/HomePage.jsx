@@ -175,7 +175,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'MedhaBase | School ERP & Academic Management Platform',
     image: 'https://myadmin.makgr.com/uploads/project/zowbOFneYCQuLwlkGa1HnTKxrVWNlKcoWVmRrJjK.jpg',
     category: 'Laravel',
-    secondaryTag: 'Next.js + Map Telemetry',
+    // secondaryTag: 'Next.js + Map Telemetry',
     year: '2026',
     // client: 'VeloTrail Collective (Zurich / Remote)',
     url: 'velotrail.example.com',
@@ -199,7 +199,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'BMW Pet Shop | E-commerce Platform for Pet Supplies',
     image: '/images/portfolio/bmw-pet-shop-project-snapshot.webp',
     category: 'WordPress',
-    secondaryTag: 'Custom Gutenberg System',
+    // secondaryTag: 'Custom Gutenberg System',
     year: '2026',
     // client: 'Pine & Press Independent Journal',
     url: 'pineandpress.example.com',
@@ -223,7 +223,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'Kestrel Ultralight Gear',
     image: '/images/portfolio/placeholder-image.png',
     category: 'Web Design',
-    secondaryTag: 'Design System & Flagship',
+    // secondaryTag: 'Design System & Flagship',
     year: '2025',
     // client: 'Kestrel Carry Co.',
     url: 'kestrelgear.example.com',
@@ -247,7 +247,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'Verdant Carbon Ledger',
     image: '/images/portfolio/placeholder-image.png',
     category: 'Laravel',
-    secondaryTag: 'SaaS Portal & API',
+    // secondaryTag: 'SaaS Portal & API',
     year: '2025',
     // client: 'Verdant Reforestation Labs',
     url: 'verdantledger.example.com',
@@ -271,7 +271,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'Solstice Field Coffee',
     image: '/images/portfolio/placeholder-image.png',
     category: 'WordPress',
-    secondaryTag: 'Headless WP + Woo',
+    // secondaryTag: 'Headless WP + Woo',
     year: '2025',
     // client: 'Solstice Micro-Roastery',
     url: 'solsticecoffee.example.com',
@@ -295,7 +295,7 @@ const PORTFOLIO_PROJECTS = [
     title: 'Cadence Design System',
     image: '/images/portfolio/placeholder-image.png',
     category: 'Web Design',
-    secondaryTag: 'Multi-Brand UI Kit',
+    // secondaryTag: 'Multi-Brand UI Kit',
     year: '2026',
     client: 'Nordic Mobility Group',
     url: 'cadence.example.com',
@@ -1212,7 +1212,7 @@ function ProjectModal({ project, onClose, onInquire }) {
                 {project.category}
               </span>
               <span className="text-xs font-mono text-[#9AA69F]">
-                {project.secondaryTag} • {project.year}
+                {project.year}
               </span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight">
@@ -1952,9 +1952,9 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                   >
                     {project.category}
                   </span>
-                  <span className="text-xs font-mono text-[#D0D8D3] bg-black/35 px-2.5 py-1 rounded-lg backdrop-blur-sm">
+                  {/* <span className="text-xs font-mono text-[#D0D8D3] bg-black/35 px-2.5 py-1 rounded-lg backdrop-blur-sm">
                     {project.secondaryTag}
-                  </span>
+                  </span> */}
                 </div>
 
                 <div className="relative z-10 flex items-end justify-between">
