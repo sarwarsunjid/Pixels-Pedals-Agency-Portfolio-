@@ -2,8 +2,12 @@ import './globals.css';
 import SiteShell from '@/components/layout/SiteShell';
 
 export const metadata = {
-  title: 'Pixels & Pedals — Creative Digital Studio',
-  description: 'A creative digital studio for the web, built around curiosity and exploration.',
+  title: {
+    default: 'Pixels & Pedals — Creative Digital Studio',
+    template: '%s | Pixels & Pedals',
+  },
+  description:
+    'A creative digital studio building thoughtful websites, digital experiences, and web applications.',
   robots: {
     index: false,
     follow: false,
