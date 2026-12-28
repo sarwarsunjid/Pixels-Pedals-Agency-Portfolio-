@@ -1,8 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { Compass, Code2, Bike, Trees, ArrowUpRight, ArrowRight, Sparkles, Layers, Cpu, Globe, CheckCircle2, AlertCircle, Menu, X, Terminal, Mountain, Clock, MapPin, Mail, ChevronRight, Sliders, Activity, Gauge, BookOpen, Send, ExternalLink, Filter, Sun, Wind, Zap, ShieldCheck, Workflow } from 'lucide-react';
-import { SERVICES_DATA, PORTFOLIO_PROJECTS, JOURNAL_POSTS, RIDE_LOGS, TICKER_ITEMS } from '@/data/portfolio-data';
+import React, { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { PORTFOLIO_PROJECTS } from '@/data/portfolio-data';
+
+// ============================================================================
+// PAGE 3: PORTFOLIO PAGE (Feature #5 Filterable Showcase)
+// ============================================================================
 
 function PortfolioPage({ onSelectProject, onNavigate }) {
   const [filter, setFilter] = useState('All');
@@ -62,6 +66,15 @@ function PortfolioPage({ onSelectProject, onNavigate }) {
                   background: `linear-gradient(135deg, ${project.palette[0]} 0%, ${project.palette[1]} 100%)`
                 }}
               >
+                {/* Project Thumbnail */}
+  {project.image && (
+    <img
+      src={project.image}
+      alt={`${project.title} project preview`}
+      className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+      loading="lazy"
+    />
+  )}
                 <div className="flex items-center justify-between relative z-10">
                   <span
                     className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold text-[#0B0F0E]"
@@ -94,13 +107,13 @@ function PortfolioPage({ onSelectProject, onNavigate }) {
             <div className="px-6 pb-6 pt-4 border-t border-[#1C2924] flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono uppercase text-[#88958E]">
-                  {project.metrics[0].label}
+                  {/* {project.metrics[0].label} */}
                 </span>
                 <p
                   className="text-sm font-mono font-bold"
                   style={{ color: project.accent }}
                 >
-                  {project.metrics[0].value}
+                  {/* {project.metrics[0].value} */}
                 </p>
               </div>
               <span className="text-xs font-mono text-[#D6DDD9] group-hover:text-[#B8F34D] inline-flex items-center gap-1">

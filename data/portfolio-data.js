@@ -74,136 +74,76 @@ export const SERVICES_DATA = [
 
 export const PORTFOLIO_PROJECTS = [
   {
-    id: 'velotrail-atlas',
-    title: 'VeloTrail Atlas',
+    id: 'medha-base',
+    title: 'MedhaBase | School ERP & Academic Management Platform',
+    image: 'https://myadmin.makgr.com/uploads/project/zowbOFneYCQuLwlkGa1HnTKxrVWNlKcoWVmRrJjK.jpg',
     category: 'Laravel',
-    secondaryTag: 'Next.js + Map Telemetry',
+    // secondaryTag: 'Next.js + Map Telemetry',
     year: '2026',
-    client: 'VeloTrail Collective (Zurich / Remote)',
+    // client: 'VeloTrail Collective (Zurich / Remote)',
     url: 'velotrail.example.com',
     accent: '#B8F34D',
     summary:
-      'A community-curated gravel & bikepacking route platform featuring GPX elevation parsing, surface ratios, and offline field notes.',
-    challenge:
-      'Riders needed an intuitive platform capable of ingesting 40,000+ raw GPX files, calculating real-time climb gradients, and serving interactive elevation maps under 300ms.',
-    architecture:
-      'Engineered a Laravel queue-driven geospatial pipeline backed by PostGIS and Redis, paired with a crisp Next.js frontend and custom interactive SVG elevation scrubber.',
-    metrics: [
-      { label: 'Route Load Time', value: '210ms' },
-      { label: 'Indexed Gravel KM', value: '184,000 km' },
-      { label: 'Active Riders', value: '32k / mo' }
-    ],
+      'MedhaBase is a comprehensive School Management ERP designed to simplify and centralize academic, administrative, financial, and HR operations.',
+    // challenge:
+    //   'Riders needed an intuitive platform capable of ingesting 40,000+ raw GPX files, calculating real-time climb gradients, and serving interactive elevation maps under 300ms.',
+    // architecture:
+    //   'Engineered a Laravel queue-driven geospatial pipeline backed by PostGIS and Redis, paired with a crisp Next.js frontend and custom interactive SVG elevation scrubber.',
+    stack: ['Laravel', 'PHP', 'MySQL', 'Blade', 'Bootstrap', 'JavaScript', 'HTML5', 'CSS3', 'jQuery', 'JSON', 'REST API'],
+    //   metrics: [
+    //   { label: 'Route Load Time', value: '210ms' },
+    //   { label: 'Indexed Gravel KM', value: '184,000 km' },
+    //   { label: 'Active Riders', value: '32k / mo' }
+    // ],
     palette: ['#0E1714', '#1A2D25', '#B8F34D']
   },
   {
-    id: 'pine-and-press',
-    title: 'Pine & Press Quarterly',
+    id: 'bmw-pet-shop',
+    title: 'BMW Pet Shop | E-commerce Platform for Pet Supplies',
+    image: '/images/portfolio/bmw-pet-shop-project-snapshot.webp',
     category: 'WordPress',
-    secondaryTag: 'Custom Gutenberg System',
+    // secondaryTag: 'Custom Gutenberg System',
     year: '2026',
-    client: 'Pine & Press Independent Journal',
+    // client: 'Pine & Press Independent Journal',
     url: 'pineandpress.example.com',
     accent: '#E58C4A',
     summary:
-      'An independent slow-journalism publication dedicated to ecology, craft, and alpine architecture—powered by a bespoke zero-plugin-bloat block theme.',
-    challenge:
-      'Their previous theme loaded 4.8MB of scripts per article and handcuffed editors to rigid layouts that stripped away the warmth of their print edition.',
-    architecture:
-      'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
-    metrics: [
-      { label: 'Lighthouse Perf', value: '99 / 100' },
-      { label: 'Page Weight Drop', value: '-84%' },
-      { label: 'Avg. Read Duration', value: '6m 42s' }
-    ],
+      'A WooCommerce-powered online pet store offering an intuitive shopping experience with organized product catalogs, easy navigation, and essential e-commerce functionality.',
+    // challenge:
+    //   'Their previous theme loaded 4.8MB of scripts per article and handcuffed editors to rigid layouts that stripped away the warmth of their print edition.',
+    // architecture:
+    //   'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
+    stack: ['WordPress', 'WooCommerce', 'PHP', 'Elementor', 'Besa Theme', 'Bootstrap', 'JavaScript', 'jQuery', 'Contact Form 7', 'YITH Wishlist', 'WOOF Filter', 'LiteSpeed Cache'],
+    //   metrics: [
+    //   { label: 'Lighthouse Perf', value: '99 / 100' },
+    //   { label: 'Page Weight Drop', value: '-84%' },
+    //   { label: 'Avg. Read Duration', value: '6m 42s' }
+    // ],
     palette: ['#181512', '#2C221B', '#E58C4A']
   },
   {
-    id: 'kestrel-packs',
-    title: 'Kestrel Ultralight Gear',
-    category: 'Web Design',
-    secondaryTag: 'Design System & Flagship',
-    year: '2025',
-    client: 'Kestrel Carry Co.',
-    url: 'kestrelgear.example.com',
-    accent: '#6EE7B7',
-    summary:
-      'Tactile digital flagship and interactive pack-volume configurator for a small-batch waterproof bikepacking bag maker.',
-    challenge:
-      'Translating technical ripstop fabrics, seam-welding craftsmanship, and frame-fit geometry into an online experience that minimized sizing returns.',
-    architecture:
-      'Designed an interactive SVG frame-triangle fit guide, material macro-inspection cards, and a calm dark-mode aesthetic inspired by dawn trailheads.',
-    metrics: [
-      { label: 'Sizing Return Drop', value: '-41%' },
-      { label: 'Conversion Lift', value: '+34%' },
-      { label: 'UI Components', value: '64 Tokens' }
-    ],
-    palette: ['#0D1417', '#16282B', '#6EE7B7']
-  },
-  {
-    id: 'verdant-grid',
-    title: 'Verdant Carbon Ledger',
-    category: 'Laravel',
-    secondaryTag: 'SaaS Portal & API',
-    year: '2025',
-    client: 'Verdant Reforestation Labs',
-    url: 'verdantledger.example.com',
-    accent: '#B8F34D',
-    summary:
-      'Transparent watershed and reforestation verification portal connecting field sensors, satellite snapshots, and conservation sponsors.',
-    challenge:
-      'Enterprise sponsors struggled with opaque spreadsheets; field ecologists needed offline-tolerant data entry from remote mountain basins.',
-    architecture:
-      'Built a multi-tenant Laravel 11 application with cryptographic audit trails, automated PDF impact dossiers, and clean real-time telemetry dashboards.',
-    metrics: [
-      { label: 'Hectares Tracked', value: '48,500 ha' },
-      { label: 'API Uptime', value: '99.98%' },
-      { label: 'Report Generation', value: '1.4 sec' }
-    ],
-    palette: ['#0F1912', '#1B3022', '#A3E635']
-  },
-  {
-    id: 'solstice-roasters',
-    title: 'Solstice Field Coffee',
+    id: '`ecobuild-csl`',
+    title: 'EcoBuild CSL | Construction Chemicals & Solutions Website',
+    image: '/images/portfolio/ecobuild-csl-project.webp',
     category: 'WordPress',
-    secondaryTag: 'Headless WP + Woo',
-    year: '2025',
-    client: 'Solstice Micro-Roastery',
-    url: 'solsticecoffee.example.com',
+    // secondaryTag: 'Custom Gutenberg System',
+    year: '2026',
+    // client: 'Pine & Press Independent Journal',
+    url: 'pineandpress.example.com',
     accent: '#E58C4A',
     summary:
-      'Story-driven commerce and roast-batch traceability platform pairing headless WordPress storytelling with frictionless subscriptions.',
-    challenge:
-      'Subscription management felt clinical and slow, disconnected from the origin stories of high-altitude smallholder farms.',
-    architecture:
-      'Decoupled WordPress editorial & batch logs into a Next.js storefront with instant harvest-lot lookup and tasting-note radar charts.',
-    metrics: [
-      { label: 'Recurring Subs', value: '+52%' },
-      { label: 'TTFB Globally', value: '68ms' },
-      { label: 'Mobile Checkout', value: '+29%' }
-    ],
-    palette: ['#1A1410', '#332419', '#F59E0B']
-  },
-  {
-    id: 'cadence-ui',
-    title: 'Cadence Design System',
-    category: 'Web Design',
-    secondaryTag: 'Multi-Brand UI Kit',
-    year: '2026',
-    client: 'Nordic Mobility Group',
-    url: 'cadence.example.com',
-    accent: '#38BDF8',
-    summary:
-      'Unified accessible design language spanning commuter e-bike companion apps, dealer portals, and public web experiences.',
-    challenge:
-      'Four engineering squads were shipping fragmented interfaces with inconsistent typography, contrast issues in bright sunlight, and duplicated CSS.',
-    architecture:
-      'Delivered a high-contrast outdoor-legible token architecture in Figma mirrored 1:1 with documented React components.',
-    metrics: [
-      { label: 'Dev Velocity', value: '2.3x Faster' },
-      { label: 'Accessibility', value: 'AAA Core' },
-      { label: 'Product Surfaces', value: '4 Unified' }
-    ],
-    palette: ['#0B131A', '#162635', '#38BDF8']
+      'EcoBuild CSL is a construction solutions company specializing in concrete admixtures and construction chemicals, providing innovative products to meet the evolving needs of the construction industry.',
+    // challenge:
+    //   'Their previous theme loaded 4.8MB of scripts per article and handcuffed editors to rigid layouts that stripped away the warmth of their print edition.',
+    // architecture:
+    //   'Crafted 18 custom editorial Gutenberg blocks—including margin footnotes, audio field-recording embeds, and split photo essays—reducing payload size by 84%.',
+    stack: ['WordPress', 'PHP', 'Kadence', 'Elementor', 'Elementor Pro', 'HTML5', 'CSS3', 'JavaScript', 'jQuery', 'Depicter', 'Contact Form 7', 'Fluent Forms', 'ElementsKit', 'Ultimate Post Kit'],
+    //   metrics: [
+    //   { label: 'Lighthouse Perf', value: '99 / 100' },
+    //   { label: 'Page Weight Drop', value: '-84%' },
+    //   { label: 'Avg. Read Duration', value: '6m 42s' }
+    // ],
+    palette: ['#181512', '#2C221B', '#E58C4A']
   }
 ];
 
