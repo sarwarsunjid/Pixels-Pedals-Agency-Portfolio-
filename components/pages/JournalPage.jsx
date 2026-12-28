@@ -1,10 +1,13 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { ArticleReaderModal } from '@/components/shared/portfolio-shared';
 import { Compass, Code2, Bike, Trees, ArrowUpRight, ArrowRight, Sparkles, Layers, Cpu, Globe, CheckCircle2, AlertCircle, Menu, X, Terminal, Mountain, Clock, MapPin, Mail, ChevronRight, Sliders, Activity, Gauge, BookOpen, Send, ExternalLink, Filter, Sun, Wind, Zap, ShieldCheck, Workflow } from 'lucide-react';
 import { SERVICES_DATA, PORTFOLIO_PROJECTS, JOURNAL_POSTS, RIDE_LOGS, TICKER_ITEMS } from '@/data/portfolio-data';
 
-function JournalPage({ onSelectPost }) {
+function JournalPage({ onSelectPost } = {}) {
+  const [selectedPost, setSelectedPost] = useState(null);
+  const selectPost = onSelectPost || setSelectedPost;
   const [topic, setTopic] = useState('All');
   const topics = [
     { label: 'All', icon: BookOpen },
@@ -19,6 +22,7 @@ function JournalPage({ onSelectPost }) {
       : JOURNAL_POSTS.filter((p) => p.category === topic);
 
   return (
+    <>
     <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
       <div className="max-w-3xl">
         <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#6EE7B7]">
@@ -59,7 +63,7 @@ function JournalPage({ onSelectPost }) {
         {visiblePosts.map((post) => (
           <article
             key={post.id}
-            onClick={() => onSelectPost(post)}
+            onClick={() => selectPost(post)}
             className="group rounded-3xl bg-[#101715] border border-[#22302B] hover:border-[#B8F34D]/60 p-7 sm:p-8 flex flex-col justify-between transition-all cursor-pointer"
           >
             <div>
@@ -96,6 +100,11 @@ function JournalPage({ onSelectPost }) {
         ))}
       </div>
     </div>
+    <ArticleReaderModal
+      post={selectedPost}
+      onClose={() => setSelectedPost(null)}
+    />
+    </>
   );
 }
 

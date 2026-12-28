@@ -1,31 +1,34 @@
-# Pixels & Pedals — Next.js starter
-
-This ZIP is a runnable Next.js App Router project containing the supplied Pixels & Pedals portfolio source.
+# Pixels & Pedals — Next.js App Router project
 
 ## Run locally
 
-1. Install Node.js 20.9 or newer.
-2. Extract this folder.
-3. Open a terminal in the project folder and run:
+1. Use Node.js 20.9 or newer.
+2. Extract the project ZIP.
+3. Open a terminal in the project directory and run:
 
    ```bash
    npm install
    npm run dev
    ```
 
-4. Visit http://localhost:3000
+4. Open http://localhost:3000.
 
-## What was fixed
+## Routes
 
-- Added the missing `app/layout.jsx` and `app/page.jsx` entry points.
-- Added the `components/software-portfolio.jsx` component containing the full supplied portfolio UI.
-- Marked the interactive portfolio component as a Next.js Client Component (`'use client'`).
-- Added `jsconfig.json` so `@/components/...` imports resolve from the project root.
-- Added Tailwind CSS and PostCSS configuration, global styles, and required `lucide-react` dependency.
+- `/` — Home
+- `/services` — Services
+- `/portfolio` — Portfolio
+- `/journal` — Journal
+- `/about` — About
+- `/contact` — Contact
+
+The root layout provides the shared Navbar and Footer. Each route renders its own page component through the Next.js App Router, so direct URLs, refresh, browser Back/Forward, and normal Next.js link navigation use the URL as the source of truth.
 
 ## Notes
 
-- This project uses Next.js App Router.
-- Navigation inside the supplied UI is client-side state navigation, not separate URL-backed pages yet.
-- The contact form UI still needs a real API/email service before it can deliver messages.
-- Review portfolio project details, external links, contact details, and any sample metrics before publishing.
+- The existing visual design, Tailwind styling, page sections, and content have been retained.
+- Project case-study and journal-reader modals open locally on their respective pages.
+- `robots` metadata is intentionally set to `noindex, nofollow`, matching the supplied project configuration. Remove or change it only when the production site should be indexed.
+- The contact form currently performs client-side validation and shows a local success state. It is not connected to an email/API backend, so it does not yet deliver submissions.
+- Review sample portfolio links, project details, and contact information before publishing.
+- `components/layout/PortfolioApp.jsx` and `components/software-portfolio.jsx` are retained as legacy source files but are not used by the active route architecture.

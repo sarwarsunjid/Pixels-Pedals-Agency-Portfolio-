@@ -752,6 +752,7 @@ function ProjectModal({ project, onClose, onInquire }) {
         </div>
 
         {/* Metrics Banner */}
+        {Array.isArray(project.metrics) && project.metrics.length > 0 && (
         <div className="grid grid-cols-3 gap-3 my-6">
           {project.metrics.map((m, i) => (
             <div
@@ -768,6 +769,7 @@ function ProjectModal({ project, onClose, onInquire }) {
             </div>
           ))}
         </div>
+        )}
 
         <div className="space-y-6 text-sm sm:text-base text-[#C6CFC9] leading-relaxed">
           <div>
@@ -776,18 +778,18 @@ function ProjectModal({ project, onClose, onInquire }) {
             </h4>
             <p>{project.summary}</p>
           </div>
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[#E58C4A] mb-2">
-              The Challenge
-            </h4>
-            <p>{project.challenge}</p>
-          </div>
-          <div>
-            <h4 className="text-xs font-mono uppercase tracking-widest text-[#B8F34D] mb-2">
-              Studio Architecture &amp; Craft
-            </h4>
-            <p>{project.architecture}</p>
-          </div>
+          {project.challenge && (
+            <div>
+              <h4 className="text-xs font-mono uppercase tracking-widest text-[#E58C4A] mb-2">The Challenge</h4>
+              <p>{project.challenge}</p>
+            </div>
+          )}
+          {project.architecture && (
+            <div>
+              <h4 className="text-xs font-mono uppercase tracking-widest text-[#B8F34D] mb-2">Studio Architecture &amp; Craft</h4>
+              <p>{project.architecture}</p>
+            </div>
+          )}
         </div>
 
         <div className="mt-8 pt-6 border-t border-[#202E29] flex flex-wrap items-center justify-between gap-4">

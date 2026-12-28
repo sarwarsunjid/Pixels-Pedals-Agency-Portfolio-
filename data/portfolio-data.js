@@ -122,7 +122,7 @@ export const PORTFOLIO_PROJECTS = [
     palette: ['#181512', '#2C221B', '#E58C4A']
   },
   {
-    id: '`ecobuild-csl`',
+    id: 'ecobuild-csl',
     title: 'EcoBuild CSL | Construction Chemicals & Solutions Website',
     image: '/images/portfolio/ecobuild-csl-project.webp',
     category: 'WordPress',

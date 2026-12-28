@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Compass,
   Code2,
@@ -35,7 +36,6 @@ import {
   ShieldCheck,
   Workflow
 } from 'lucide-react';
-import PortfolioPage from './PortfolioPage';
 import { PORTFOLIO_PROJECTS } from '@/data/portfolio-data';
 
 // ============================================================================
@@ -1559,8 +1559,18 @@ function ValidatedContactForm({ compact = false }) {
 // PAGE 1: HOME PAGE
 // ============================================================================
 
-function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
+function HomePage({ onNavigate, onSelectProject, onSelectPost } = {}) {
+  const router = useRouter();
+  const [localProject, setLocalProject] = useState(null);
+  const [localPost, setLocalPost] = useState(null);
+  const navigate = onNavigate || ((page) => router.push({
+    home: '/', services: '/services', portfolio: '/portfolio',
+    journal: '/journal', about: '/about', contact: '/contact'
+  }[page] || '/'));
+  const selectProject = onSelectProject || setLocalProject;
+  const selectPost = onSelectPost || setLocalPost;
   return (
+    <>
     <div>
       {/* 1. HERO SECTION + FLOATING ORBITAL GRAPHIC */}
       <section className="relative pt-10 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
@@ -1591,7 +1601,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 type="button"
-                onClick={() => onNavigate('portfolio')}
+                onClick={() => navigate('portfolio')}
                 className="px-6 py-3.5 rounded-xl bg-[#B8F34D] hover:bg-[#c8f86d] text-[#0B0F0E] font-semibold text-sm inline-flex items-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#B8F34D]/10"
               >
                 <span>Explore Selected Work</span>
@@ -1599,7 +1609,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('contact')}
+                onClick={() => navigate('contact')}
                 className="px-6 py-3.5 rounded-xl bg-[#131C19] hover:bg-[#1B2723] text-[#F3F1EC] border border-[#293A34] font-medium text-sm inline-flex items-center gap-2 transition-all cursor-pointer"
               >
                 <span>Start a Conversation</span>
@@ -1647,7 +1657,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('services')}
+            onClick={() => navigate('services')}
             className="inline-flex items-center gap-2 text-sm font-medium text-[#D6DDD9] hover:text-[#B8F34D] transition-colors cursor-pointer self-start md:self-auto"
           >
             <span>Deep-dive into Services &amp; Process</span>
@@ -1718,7 +1728,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
                   </div>
                   <button
                     type="button"
-                    onClick={() => onNavigate('services')}
+                    onClick={() => navigate('services')}
                     className="text-xs font-mono uppercase tracking-wider text-[#F3F1EC] group-hover:text-[#B8F34D] inline-flex items-center gap-1 cursor-pointer"
                   >
                     Explore <ChevronRight className="w-3.5 h-3.5" />
@@ -1743,7 +1753,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('portfolio')}
+            onClick={() => navigate('portfolio')}
             className="inline-flex items-center gap-2 text-sm font-medium text-[#D6DDD9] hover:text-[#B8F34D] transition-colors cursor-pointer self-start md:self-auto"
           >
             <span>View All {PORTFOLIO_PROJECTS.length} Projects</span>
@@ -1755,7 +1765,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
           {PORTFOLIO_PROJECTS.slice(0, 4).map((project) => (
             <div
               key={project.id}
-              onClick={() => onSelectProject(project)}
+              onClick={() => selectProject(project)}
               className="group rounded-3xl bg-[#101715] border border-[#22302B] hover:border-[#B8F34D]/50 overflow-hidden transition-all duration-300 cursor-pointer flex flex-col justify-between"
             >
               {/* Generative Editorial Top Visual Banner */}
@@ -1870,7 +1880,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
       </section>
 
       {/* 5. BEYOND THE SCREEN — CYCLING & NATURE IDENTITY */}
-      <BeyondTheScreenSection onNavigate={onNavigate} />
+      <BeyondTheScreenSection onNavigate={navigate} />
 
       {/* 6. STUDIO STORY SNIPPET + JOURNAL HIGHLIGHTS */}
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1B2622]">
@@ -1894,7 +1904,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
             <div className="mt-8 pt-6 border-t border-[#1E2B26]">
               <button
                 type="button"
-                onClick={() => onNavigate('about')}
+                onClick={() => navigate('about')}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#B8F34D] hover:text-[#d0ff7e] cursor-pointer"
               >
                 <span>Read the Pixels &amp; Pedals Story</span>
@@ -1916,7 +1926,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
               </div>
               <button
                 type="button"
-                onClick={() => onNavigate('journal')}
+                onClick={() => navigate('journal')}
                 className="text-xs font-mono uppercase tracking-wider text-[#C6CFC9] hover:text-[#B8F34D] cursor-pointer"
               >
                 All Essays →
@@ -1927,7 +1937,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
               {JOURNAL_POSTS.slice(0, 3).map((post) => (
                 <div
                   key={post.id}
-                  onClick={() => onSelectPost(post)}
+                  onClick={() => selectPost(post)}
                   className="group p-5 sm:p-6 rounded-2xl bg-[#101715] border border-[#202E29] hover:border-[#3A5248] transition-all cursor-pointer"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -1970,7 +1980,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('contact')}
+            onClick={() => navigate('contact')}
             className="px-7 py-4 rounded-2xl bg-[#B8F34D] hover:bg-[#c8f86d] text-[#0B0F0E] font-semibold text-sm sm:text-base inline-flex items-center gap-2.5 shrink-0 cursor-pointer shadow-xl shadow-[#B8F34D]/10"
           >
             <span>Inquire at pixpedal.com</span>
@@ -1979,895 +1989,17 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost }) {
         </div>
       </section>
     </div>
+    <ProjectModal
+      project={localProject}
+      onClose={() => setLocalProject(null)}
+      onInquire={() => navigate('contact')}
+    />
+    <ArticleReaderModal
+      post={localPost}
+      onClose={() => setLocalPost(null)}
+    />
+    </>
   );
 }
 
-// ============================================================================
-// PAGE 2: SERVICES PAGE (Feature #4 In-Depth)
-// ============================================================================
-
-function ServicesPage({ onNavigate }) {
-  const [activeTab, setActiveTab] = useState('web-design');
-
-  const processSteps = [
-    {
-      step: '01',
-      title: 'Reconnaissance & Route Mapping',
-      desc: 'We explore your business goals, audience needs, content structure, and technical requirements, defining the project scope, technology direction, and measurable success criteria before drawing a single pixel.'
-    },
-    {
-      step: '02',
-      title: 'Editorial Direction & Interactive Prototypes',
-      desc: 'We shape ideas into engaging digital experiences through thoughtful UX, creative direction, interactive prototypes, and responsive design systems, ensuring clarity, usability, and consistency before development begins.'
-    },
-    {
-      step: '03',
-      title: 'Clean-Cadence Engineering',
-      desc: 'We transform approved designs and project requirements into reliable, scalable digital solutions, combining modern development practices, clean architecture, reusable components, seamless integrations, and structured, version-controlled engineering.'
-    },
-    {
-      step: '04',
-      title: 'Summit Check, Launch & Stewardship',
-      desc: 'We refine every detail through comprehensive testing, performance optimization, technical SEO, and quality assurance, ensuring a smooth production launch, seamless handover, and reliable ongoing maintenance and technical support.'
-    }
-  ];
-
-  return (
-    <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20">
-      {/* Header */}
-      <div className="max-w-3xl">
-        <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#B8F34D]">
-          /services // DEVELOPMENT &amp; DESIGN CRAFT
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#F3F1EC] mt-3 leading-[1.1]">
-          Web craftsmanship engineered for longevity, speed, and human delight.
-        </h1>
-        <p className="mt-5 text-base sm:text-lg text-[#A6B2AC] leading-relaxed">
-          We bring together thoughtful digital design, modern web development, frontend and backend engineering, performance optimization, and ongoing technical support. From intuitive interfaces and custom web applications to search visibility and long-term maintenance, we build complete digital solutions using the right technologies and approaches for every project.
-        </p>
-      </div>
-
-      {/* Interactive Scope Switcher */}
-      <div className="flex flex-wrap gap-2.5 border-b border-[#1E2B26] pb-6">
-        {SERVICES_DATA.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            onClick={() => setActiveTab(s.id)}
-            className={`px-5 py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer ${
-              activeTab === s.id
-                ? 'bg-[#B8F34D] text-[#0B0F0E] border-[#B8F34D] font-semibold'
-                : 'bg-[#101715] text-[#C7D0CA] border-[#23322C] hover:border-[#3C534A]'
-            }`}
-          >
-            {s.number}. {s.slug}
-          </button>
-        ))}
-        <button
-          type="button"
-          onClick={() => setActiveTab('all')}
-          className={`px-5 py-2.5 rounded-xl text-sm font-medium border transition-all cursor-pointer ${
-            activeTab === 'all'
-              ? 'bg-[#E58C4A] text-[#0B0F0E] border-[#E58C4A] font-semibold'
-              : 'bg-[#101715] text-[#C7D0CA] border-[#23322C] hover:border-[#3C534A]'
-          }`}
-        >
-          Explore All Services
-        </button>
-      </div>
-
-      {/* Detailed Service Cards */}
-      <div className="space-y-8">
-        {SERVICES_DATA.filter((s) => activeTab === 'all' || s.id === activeTab).map(
-          (service) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.id}
-                className="rounded-3xl bg-[#101715] border border-[#24332E] p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10"
-              >
-                <div className="lg:col-span-5 space-y-5">
-                  <div className="inline-flex items-center gap-3">
-                    <span
-                      className="px-3 py-1 rounded-full text-xs font-mono font-semibold text-[#0B0F0E]"
-                      style={{ backgroundColor: service.accent }}
-                    >
-                      PILLAR {service.number}
-                    </span>
-                    <span className="text-xs font-mono text-[#94A19A]">
-                      {service.slug}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Icon className="w-7 h-7 shrink-0" style={{ color: service.accent }} />
-                    <h2 className="text-2xl sm:text-3xl font-semibold text-[#F3F1EC]">
-                      {service.title}
-                    </h2>
-                  </div>
-                  <p className="text-sm font-mono text-[#D2DAD5]">{service.tagline}</p>
-                  <p className="text-sm sm:text-base text-[#A5B1AB] leading-relaxed">
-                    {service.summary}
-                  </p>
-
-                  <div className="p-4 rounded-2xl bg-[#0C110F] border border-[#1E2B26]">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#8C9992]">
-                      BEST SUITED FOR
-                    </span>
-                    <p className="text-xs sm:text-sm text-[#D6DDD9] mt-1">
-                      {service.idealFor}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
-                  <div>
-                    <h3 className="text-xs font-mono uppercase tracking-widest text-[#94A19A] mb-4">
-                      Key Deliverables &amp; Architecture
-                    </h3>
-                    <div className="grid grid-cols-1 gap-3">
-                      {service.deliverables.map((del, i) => (
-                        <div
-                          key={i}
-                          className="p-3.5 rounded-xl bg-[#0C1210] border border-[#1D2A25] flex items-center gap-3"
-                        >
-                          <CheckCircle2
-                            className="w-4 h-4 shrink-0"
-                            style={{ color: service.accent }}
-                          />
-                          <span className="text-sm text-[#E0E5E1]">{del}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-5 border-t border-[#1E2B26] flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-mono text-[#8A9790] mr-1">STACK:</span>
-                      {service.stack.map((st) => (
-                        <span
-                          key={st}
-                          className="px-2.5 py-1 rounded-lg bg-[#16211D] border border-[#273832] text-xs font-mono text-[#C8D1CC]"
-                        >
-                          {st}
-                        </span>
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate('contact')}
-                      className="px-5 py-2.5 rounded-xl bg-[#B8F34D] text-[#0B0F0E] text-xs sm:text-sm font-semibold hover:bg-[#c9f871] inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      Scope a {service.slug} Project <ArrowUpRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            );
-          }
-        )}
-      </div>
-
-      {/* How We Work Process Timeline */}
-      <div className="pt-8">
-        <div className="mb-10">
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#E58C4A]">
-            EXPEDITION CADENCE
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#F3F1EC] mt-2">
-            How a project moves from trailhead to launch
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {processSteps.map((p) => (
-            <div
-              key={p.step}
-              className="rounded-2xl bg-[#101715] border border-[#212F2A] p-6 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-2xl font-mono font-bold text-[#B8F34D]">
-                  {p.step}
-                </span>
-                <h3 className="text-lg font-semibold text-[#F3F1EC] mt-3">
-                  {p.title}
-                </h3>
-                <p className="text-sm text-[#A2AEA8] mt-2 leading-relaxed">
-                  {p.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// PAGE 4: JOURNAL PAGE (Feature #8 Programming, Cycling, Nature)
-// ============================================================================
-
-function JournalPage({ onSelectPost }) {
-  const [topic, setTopic] = useState('All');
-  const topics = [
-    { label: 'All', icon: BookOpen },
-    { label: 'Programming', icon: Terminal },
-    { label: 'Cycling', icon: Bike },
-    { label: 'Nature', icon: Trees }
-  ];
-
-  const visiblePosts =
-    topic === 'All'
-      ? JOURNAL_POSTS
-      : JOURNAL_POSTS.filter((p) => p.category === topic);
-
-  return (
-    <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
-      <div className="max-w-3xl">
-        <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#6EE7B7]">
-          /journal // PROGRAMMING, CYCLING &amp; NATURE
-        </span>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#F3F1EC] mt-3 leading-[1.1]">
-          Field notes from the code editor and the open trail.
-        </h1>
-        <p className="mt-4 text-base sm:text-lg text-[#A5B1AB] leading-relaxed">
-          An ongoing logbook exploring clean Laravel &amp; WordPress architecture, long-distance gravel rides, and lessons in visual calm borrowed from the natural world.
-        </p>
-      </div>
-
-      {/* Filter Pills */}
-      <div className="flex flex-wrap gap-2.5 border-b border-[#1E2B26] pb-6">
-        {topics.map(({ label, icon: Icon }) => {
-          const active = topic === label;
-          return (
-            <button
-              key={label}
-              type="button"
-              onClick={() => setTopic(label)}
-              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-mono inline-flex items-center gap-2 border transition-all cursor-pointer ${
-                active
-                  ? 'bg-[#B8F34D] text-[#0B0F0E] border-[#B8F34D] font-semibold'
-                  : 'bg-[#101715] text-[#C8D1CC] border-[#23322C] hover:border-[#395047]'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              <span>{label}</span>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Articles List */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-        {visiblePosts.map((post) => (
-          <article
-            key={post.id}
-            onClick={() => onSelectPost(post)}
-            className="group rounded-3xl bg-[#101715] border border-[#22302B] hover:border-[#B8F34D]/60 p-7 sm:p-8 flex flex-col justify-between transition-all cursor-pointer"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <span
-                  className="px-3 py-1 rounded-full text-xs font-mono font-semibold text-[#0B0F0E]"
-                  style={{ backgroundColor: post.accent }}
-                >
-                  {post.category}
-                </span>
-                <span className="text-xs font-mono text-[#8B9891]">
-                  {post.date} • {post.readTime}
-                </span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#F3F1EC] group-hover:text-[#B8F34D] transition-colors leading-snug">
-                {post.title}
-              </h2>
-
-              <p className="mt-3 text-sm sm:text-base text-[#A4B0AA] leading-relaxed">
-                {post.excerpt}
-              </p>
-            </div>
-
-            <div className="mt-6 pt-5 border-t border-[#1D2A25] flex items-center justify-between">
-              <span className="text-xs font-mono text-[#87958E] truncate max-w-[65%]">
-                {post.location}
-              </span>
-              <span className="text-xs font-mono uppercase tracking-wider text-[#F3F1EC] group-hover:text-[#B8F34D] inline-flex items-center gap-1">
-                Read Essay <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// PAGE 5: ABOUT PAGE (Feature #7 About the Studio)
-// ============================================================================
-
-function AboutPage({ onNavigate }) {
-  const values = [
-    {
-      icon: Compass,
-      title: 'Curiosity Before Templates',
-      accent: '#B8F34D',
-      desc: 'Every client problem has its own terrain. We ask deeper questions first instead of forcing your story into last month’s layout.'
-    },
-    {
-      icon: Gauge,
-      title: 'Endurance Over Burnout Sprints',
-      accent: '#E58C4A',
-      desc: 'Long-distance cyclists know smooth, consistent output beats erratic sprinting. Our codebases are documented, testable, and maintainable years later.'
-    },
-    {
-      icon: Trees,
-      title: 'Calm, Honest Digital Spaces',
-      accent: '#6EE7B7',
-      desc: 'No manipulative pop-ups, bloated trackers, or visual clutter. We respect your visitors’ attention and device battery.'
-    },
-    {
-      icon: ShieldCheck,
-      title: 'Direct Craftsperson Partnership',
-      accent: '#38BDF8',
-      desc: 'Zero account-manager telephone games. You speak directly with the studio builder shaping your design, WordPress theme, or Laravel app.'
-    }
-  ];
-
-  const pairings = [
-    { left: 'Primary Backend', right: 'Laravel 11 & Modern PHP 8.3' },
-    { left: 'Editorial CMS', right: 'Custom Block-Native & Headless WordPress' },
-    { left: 'Frontend & Motion', right: 'Next.js, React, Tailwind & Crisp SVG' },
-    { left: 'Dawn Ride Setup', right: 'Steel Gravel Frame • 42c Tubeless Tires' },
-    { left: 'Navigation & Logs', right: 'GPX Elevation Telemetry & Field Sketchbook' },
-    { left: 'Fuel of Choice', right: 'Light-Roast Pour Over & Post-Ride Dates' }
-  ];
-
-  return (
-    <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20">
-      {/* Intro Story */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div className="lg:col-span-7 space-y-6">
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#B8F34D]">
-            /about // THE PIXELS &amp; PEDALS STORY
-          </span>
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#F3F1EC] leading-[1.1]">
-            Not an agency factory. An independent digital studio shaped by curiosity and the outdoors.
-          </h1>
-          <div className="space-y-4 text-base text-[#A8B4AE] leading-relaxed">
-            <p>
-              <strong className="text-[#F3F1EC]">Pixels &amp; Pedals (`pixpedal.com`)</strong> grew out of a simple realization: the best web engineering and visual thinking happen when craft isn&apos;t severed from real-world exploration.
-            </p>
-            <p>
-              After years of watching traditional agencies prioritize billable headcount over code quality—shipping fragile WordPress sites weighed down by thirty plugins or over-engineered apps that lacked soul—we charted a quieter, more intentional route.
-            </p>
-            <p>
-              Here, <strong className="text-[#B8F34D]">Pixels</strong> represent precision digital architecture: accessible typography, responsive interfaces, custom Gutenberg publishing, and resilient Laravel applications. <strong className="text-[#E58C4A]">Pedals</strong> represent the endurance mindset learned on two wheels: patience on steep climbs, lightweight minimalism, and staying endlessly curious about what lies around the next bend.
-            </p>
-          </div>
-        </div>
-
-        {/* Studio Spec & Pairing Card */}
-        <div className="lg:col-span-5 rounded-3xl bg-[#101715] border border-[#24332E] p-7 sm:p-8">
-          <div className="flex items-center justify-between pb-4 border-b border-[#1E2B26]">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#E58C4A]">
-              STUDIO KIT // STACK &amp; SADDLE
-            </span>
-            <Sparkles className="w-4 h-4 text-[#B8F34D]" />
-          </div>
-          <div className="divide-y divide-[#1C2824] mt-2">
-            {pairings.map((row) => (
-              <div key={row.left} className="py-3.5 flex items-center justify-between gap-4">
-                <span className="text-xs font-mono text-[#8D9B94]">{row.left}</span>
-                <span className="text-xs sm:text-sm font-medium text-[#F3F1EC] text-right">
-                  {row.right}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Values Grid */}
-      <div>
-        <div className="mb-10">
-          <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#6EE7B7]">
-            GUIDING PRINCIPLES
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-[#F3F1EC] mt-2">
-            Why cycling &amp; nature make us sharper builders
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {values.map((v) => {
-            const Icon = v.icon;
-            return (
-              <div
-                key={v.title}
-                className="rounded-3xl bg-[#101715] border border-[#22302B] p-7 flex items-start gap-5"
-              >
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
-                  style={{
-                    backgroundColor: `${v.accent}15`,
-                    borderColor: `${v.accent}40`
-                  }}
-                >
-                  <Icon className="w-5 h-5" style={{ color: v.accent }} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-[#F3F1EC]">{v.title}</h3>
-                  <p className="text-sm text-[#A3AFA9] mt-2 leading-relaxed">
-                    {v.desc}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Reuse Interactive Beyond The Screen Telemetry */}
-      <BeyondTheScreenSection />
-
-      {/* CTA */}
-      <div className="text-center max-w-2xl mx-auto pt-4">
-        <h3 className="text-2xl sm:text-3xl font-semibold text-[#F3F1EC]">
-          Resonate with how we work?
-        </h3>
-        <p className="text-sm sm:text-base text-[#A3AFA9] mt-2">
-          Whether you&apos;re launching a new flagship or refactoring an existing platform, let&apos;s explore it together.
-        </p>
-        <button
-          type="button"
-          onClick={() => onNavigate('contact')}
-          className="mt-6 px-7 py-3.5 rounded-xl bg-[#B8F34D] text-[#0B0F0E] font-semibold text-sm inline-flex items-center gap-2 hover:bg-[#c8f76e] cursor-pointer"
-        >
-          <span>Start a Project Conversation</span>
-          <ArrowRight className="w-4 h-4" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// PAGE 6: CONTACT PAGE (Feature #9 Client Inquiries)
-// ============================================================================
-
-function ContactPage() {
-  return (
-    <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Left Studio Coordinates & Availability */}
-        <div className="lg:col-span-5 space-y-8">
-          <div>
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#B8F34D]">
-              /contact // CLIENT INQUIRIES
-            </span>
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-[#F3F1EC] mt-3 leading-[1.1]">
-              Let&apos;s map out what you&apos;re building next.
-            </h1>
-            <p className="mt-4 text-base text-[#A5B1AB] leading-relaxed">
-              Tell us about your vision, timeline, and where you need a thoughtful partner across Web Design, WordPress, or Laravel.
-            </p>
-          </div>
-
-          {/* Live Availability Card */}
-          <div className="rounded-2xl bg-[#101715] border border-[#24342E] p-6 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#B8F34D] animate-pulse" />
-              <span className="text-xs font-mono uppercase tracking-wider text-[#B8F34D]">
-                CURRENT AVAILABILITY: OPEN FOR NEW PROJECTS
-              </span>
-            </div>
-            <p className="text-sm text-[#C6CFC9] leading-relaxed">
-              Currently booking 1–2 dedicated studio partnerships. Typical response window is under 24 hours (Monday–Friday).
-            </p>
-          </div>
-
-          {/* Direct Contact Details */}
-          <div className="space-y-4 pt-2">
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#121A17] border border-[#22312B] flex items-center justify-center shrink-0">
-                <Mail className="w-4 h-4 text-[#B8F34D]" />
-              </div>
-              <div>
-                <p className="text-xs font-mono text-[#8C9992]">DIRECT STUDIO EMAIL</p>
-                <p className="text-sm sm:text-base font-medium text-[#F3F1EC]">
-                  hello@pixpedal.com
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#121A17] border border-[#22312B] flex items-center justify-center shrink-0">
-                <Globe className="w-4 h-4 text-[#E58C4A]" />
-              </div>
-              <div>
-                <p className="text-xs font-mono text-[#8C9992]">WEB BASECAMP</p>
-                <p className="text-sm sm:text-base font-medium text-[#F3F1EC]">
-                  pixpedal.com • Working Worldwide (UTC+6 / Remote-First)
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#121A17] border border-[#22312B] flex items-center justify-center shrink-0">
-                <Clock className="w-4 h-4 text-[#6EE7B7]" />
-              </div>
-              <div>
-                <p className="text-xs font-mono text-[#8C9992]">STUDIO RHYTHM</p>
-                <p className="text-sm text-[#A9B5AF]">
-                  05:30 – 07:30 Dawn Ride • 09:00 – 18:00 Deep Design &amp; Engineering
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Right Validated Inquiry Form */}
-        <div className="lg:col-span-7">
-          <ValidatedContactForm />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// MAIN APP SHELL WITH NEXT.JS-STYLE NAVIGATION & RESPONSIVE MOBILE DRAWER (#10)
-// ============================================================================
-
-export default function App() {
-  const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState('home');
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-  const [selectedPost, setSelectedPost] = useState(null);
-
-  const navItems = [
-    { id: 'home', label: 'Home', path: '/' },
-    { id: 'services', label: 'Services', path: '/services' },
-    { id: 'portfolio', label: 'Portfolio', path: '/portfolio' },
-    { id: 'journal', label: 'Journal', path: '/journal' },
-    { id: 'about', label: 'About', path: '/about' },
-    { id: 'contact', label: 'Contact', path: '/contact' }
-  ];
-
-  // Navigate between menu pages and add each page to browser history.
-  const navigateTo = (pageId) => {
-    const target = navItems.find((item) => item.id === pageId);
-
-    if (!target) return;
-
-    setMobileMenuOpen(false);
-
-    if (pageId === currentPage) return;
-
-    window.history.pushState({ page: pageId }, '', target.path);
-    setCurrentPage(pageId);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // Keep the custom page state synchronized with browser Back / Forward.
-  useEffect(() => {
-    const initialPage =
-      navItems.find((item) => item.path === window.location.pathname) || navItems[0];
-
-    window.history.replaceState(
-      { ...window.history.state, page: initialPage.id },
-      '',
-      initialPage.path
-    );
-    setCurrentPage(initialPage.id);
-
-    const handlePopState = (event) => {
-      const pageFromState = event.state?.page;
-      const pageFromPath = navItems.find(
-        (item) => item.path === window.location.pathname
-      )?.id;
-      const nextPage = pageFromState || pageFromPath || 'home';
-
-      setCurrentPage(nextPage);
-      setMobileMenuOpen(false);
-      setSelectedProject(null);
-      setSelectedPost(null);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    window.addEventListener('popstate', handlePopState);
-
-    return () => {
-      window.removeEventListener('popstate', handlePopState);
-    };
-  }, []);
-
-  // Lock background scroll when mobile menu or modal is open
-  useEffect(() => {
-    if (mobileMenuOpen || selectedProject || selectedPost) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen, selectedProject, selectedPost]);
-
-  const activeRouteObj = navItems.find((n) => n.id === currentPage) || navItems[0];
-
-  return (
-    <div className="min-h-screen bg-[#0B0F0E] text-[#F3F1EC] selection:bg-[#B8F34D] selection:text-[#0B0F0E] flex flex-col">
-      {/* Custom Preloader */}
-      {loading && <StudioPreloader onComplete={() => setLoading(false)} />}
-
-      {/* Sticky Editorial Header */}
-      <header className="sticky top-0 z-40 backdrop-blur-xl bg-[#0B0F0E]/85 border-b border-[#1A2521]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4 py-3.5">
-          {/* Brand Logo + Live Next.js Route Indicator */}
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => navigateTo('home')}
-              className="flex items-center gap-3 group cursor-pointer text-left"
-            >
-              {/* Emblem Mark */}
-              <div className="w-10 h-10 rounded-xl bg-[#131C19] border border-[#283933] group-hover:border-[#B8F34D] flex items-center justify-center transition-colors relative">
-                <Bike className="w-4 h-4 text-[#B8F34D]" />
-                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-[2px] bg-[#E58C4A]" />
-              </div>
-              <div>
-                <span className="text-base sm:text-lg font-semibold tracking-tight text-[#F3F1EC] block leading-none">
-                  Pixels <span className="text-[#B8F34D]">&amp;</span> Pedals
-                </span>
-                <span className="text-[11px] font-mono text-[#8A9891] hidden sm:inline-block mt-1">
-                  pixpedal.com
-                  <span className="text-[#B8F34D]">{activeRouteObj.path}</span>
-                </span>
-              </div>
-            </button>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 bg-[#111816] border border-[#1E2B26] rounded-2xl p-1.5">
-            {navItems.map((item) => {
-              const isActive = currentPage === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigateTo(item.id)}
-                  className={`px-4 py-2 rounded-xl text-xs lg:text-sm font-medium transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#1D2A25] text-[#B8F34D] shadow-sm'
-                      : 'text-[#B9C3BD] hover:text-[#F3F1EC]'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Quick Inquiry CTA & Mobile Hamburger */}
-          <div className="flex items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => navigateTo('contact')}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#B8F34D] hover:bg-[#c8f86e] text-[#0B0F0E] font-semibold text-xs lg:text-sm transition-all cursor-pointer"
-            >
-              <span>Start a Project</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-
-            {/* Mobile Menu Toggle Button (#10) */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="md:hidden p-2.5 rounded-xl bg-[#131C19] border border-[#273832] text-[#F3F1EC] hover:border-[#B8F34D] transition-colors cursor-pointer"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Responsive Animated Mobile Navigation Drawer (Feature #10) */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex flex-col bg-[#0B0F0E]/98 backdrop-blur-xl px-6 py-6 overflow-y-auto">
-          <div className="flex items-center justify-between pb-6 border-b border-[#1D2A25]">
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-[#131C19] border border-[#B8F34D]/50 flex items-center justify-center">
-                <Bike className="w-4 h-4 text-[#B8F34D]" />
-              </div>
-              <span className="font-semibold text-[#F3F1EC]">
-                Pixels <span className="text-[#B8F34D]">&amp;</span> Pedals
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              className="p-2.5 rounded-xl bg-[#151F1C] border border-[#283933] text-[#F3F1EC] cursor-pointer"
-              aria-label="Close mobile menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="py-6 flex-1 flex flex-col justify-between">
-            <nav className="space-y-2">
-              <p className="text-[11px] font-mono uppercase tracking-widest text-[#88968F] mb-3">
-                STUDIO NAVIGATION // PIXPEDAL.COM
-              </p>
-              {navItems.map((item, index) => {
-                const active = currentPage === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => navigateTo(item.id)}
-                    className={`w-full flex items-center justify-between p-4 rounded-2xl border text-left transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#17231E] border-[#B8F34D]/60 text-[#B8F34D]'
-                        : 'bg-[#101715] border-[#1E2B26] text-[#F3F1EC]'
-                    }`}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span className="text-xs font-mono text-[#7F8E87]">
-                        0{index + 1}
-                      </span>
-                      <span className="text-lg font-medium">{item.label}</span>
-                    </div>
-                    <span className="text-xs font-mono text-[#8A9891]">{item.path}</span>
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div className="mt-8 pt-6 border-t border-[#1D2A25] space-y-4">
-              <button
-                type="button"
-                onClick={() => navigateTo('contact')}
-                className="w-full py-4 rounded-2xl bg-[#B8F34D] text-[#0B0F0E] font-semibold text-base flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>Start a Studio Inquiry</span>
-                <ArrowUpRight className="w-5 h-5" />
-              </button>
-
-              <div className="flex items-center justify-between text-xs font-mono text-[#94A29B] pt-2">
-                <span>hello@pixpedal.com</span>
-                <div className="flex items-center gap-4">
-                  <a
-                    href="#github"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateTo('portfolio');
-                    }}
-                    className="hover:text-[#B8F34D]"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href="#strava"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      navigateTo('about');
-                    }}
-                    className="hover:text-[#E58C4A]"
-                  >
-                    Strava
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Main Dynamic Next.js-Style Route Viewport */}
-      <main className="flex-1">
-        {currentPage === 'home' && (
-          <HomePage
-            onNavigate={navigateTo}
-            onSelectProject={setSelectedProject}
-            onSelectPost={setSelectedPost}
-          />
-        )}
-        {currentPage === 'services' && <ServicesPage onNavigate={navigateTo} />}
-        {currentPage === 'portfolio' && (
-          <PortfolioPage
-            onSelectProject={setSelectedProject}
-            onNavigate={navigateTo}
-          />
-        )}
-        {currentPage === 'journal' && (
-          <JournalPage onSelectPost={setSelectedPost} />
-        )}
-        {currentPage === 'about' && <AboutPage onNavigate={navigateTo} />}
-        {currentPage === 'contact' && <ContactPage />}
-      </main>
-
-      {/* Studio Editorial Footer */}
-      <footer className="border-t border-[#1A2521] bg-[#080C0B] pt-16 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#18221F]">
-            <div className="md:col-span-5 space-y-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#131C19] border border-[#293B35] flex items-center justify-center">
-                  <Bike className="w-4 h-4 text-[#B8F34D]" />
-                </div>
-                <span className="text-lg font-semibold text-[#F3F1EC]">
-                  Pixels <span className="text-[#B8F34D]">&amp;</span> Pedals
-                </span>
-              </div>
-              <p className="text-sm text-[#9AA69F] max-w-sm leading-relaxed">
-                A Creative Digital Studio Building Thoughtful Digital Experiences. Designing expressive interfaces, developing scalable web applications, and crafting digital solutions that bring ideas to life.
-              </p>
-              <p className="text-xs font-mono text-[#B8F34D]">
-                pixpedal.com // hello@pixpedal.com
-              </p>
-            </div>
-
-            <div className="md:col-span-3 space-y-2.5">
-              <p className="text-xs font-mono uppercase tracking-widest text-[#7E8C85] mb-3">
-                Routes
-              </p>
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigateTo(item.id)}
-                  className="block text-sm text-[#B7C2BC] hover:text-[#B8F34D] transition-colors cursor-pointer"
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="md:col-span-4 space-y-3">
-              <p className="text-xs font-mono uppercase tracking-widest text-[#7E8C85] mb-3">
-                Disciplines &amp; Trailheads
-              </p>
-              <p className="text-sm text-[#B7C2BC]">Digital Product &amp; Interface Design</p>
-              <p className="text-sm text-[#B7C2BC]">Web Development &amp; Engineering</p>
-              <p className="text-sm text-[#B7C2BC]">Custom Digital Solutions &amp; Integrations</p>
-              <div className="pt-3 flex items-center gap-3 text-xs font-mono text-[#8B9891]">
-                <span className="px-2.5 py-1 rounded-md bg-[#111916] border border-[#1F2D28]">
-                  GitHub
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-[#111916] border border-[#1F2D28]">
-                  Strava Club
-                </span>
-                <span className="px-2.5 py-1 rounded-md bg-[#111916] border border-[#1F2D28]">
-                  RSS
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[#7C8A83]">
-            <p>© {new Date().getFullYear()} Pixels &amp; Pedals Studio (pixpedal.com). All rights reserved.</p>
-            <p>Built with curiosity, thoughtful design &amp; purposeful engineering.</p>
-          </div>
-        </div>
-      </footer>
-
-      {/* Case Study Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onInquire={() => navigateTo('contact')}
-      />
-
-      {/* Full Journal Article Reader Modal */}
-      <ArticleReaderModal
-        post={selectedPost}
-        onClose={() => setSelectedPost(null)}
-      />
-    </div>
-  );
-}
+export default HomePage;

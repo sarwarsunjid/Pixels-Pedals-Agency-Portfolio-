@@ -1,11 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Compass, Code2, Bike, Trees, ArrowUpRight, ArrowRight, Sparkles, Layers, Cpu, Globe, CheckCircle2, AlertCircle, Menu, X, Terminal, Mountain, Clock, MapPin, Mail, ChevronRight, Sliders, Activity, Gauge, BookOpen, Send, ExternalLink, Filter, Sun, Wind, Zap, ShieldCheck, Workflow } from 'lucide-react';
 import { SERVICES_DATA, PORTFOLIO_PROJECTS, JOURNAL_POSTS, RIDE_LOGS, TICKER_ITEMS } from '@/data/portfolio-data';
 import { ServicesTicker } from '@/components/shared/portfolio-shared';
 
-function ServicesPage({ onNavigate }) {
+function ServicesPage({ onNavigate } = {}) {
+  const router = useRouter();
+  const navigate = onNavigate || ((page) => router.push({ contact: '/contact' }[page] || '/'));
   const [activeTab, setActiveTab] = useState('web-design');
 
   const processSteps = [
@@ -153,7 +156,7 @@ function ServicesPage({ onNavigate }) {
                     </div>
                     <button
                       type="button"
-                      onClick={() => onNavigate('contact')}
+                      onClick={() => navigate('contact')}
                       className="px-5 py-2.5 rounded-xl bg-[#B8F34D] text-[#0B0F0E] text-xs sm:text-sm font-semibold hover:bg-[#c9f871] inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       Scope a {service.slug} Project <ArrowUpRight className="w-4 h-4" />

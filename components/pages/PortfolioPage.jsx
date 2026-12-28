@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { ProjectModal } from '@/components/shared/portfolio-shared';
 import { ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_PROJECTS } from '@/data/portfolio-data';
 
@@ -8,7 +10,11 @@ import { PORTFOLIO_PROJECTS } from '@/data/portfolio-data';
 // PAGE 3: PORTFOLIO PAGE (Feature #5 Filterable Showcase)
 // ============================================================================
 
-function PortfolioPage({ onSelectProject, onNavigate }) {
+function PortfolioPage({ onSelectProject, onNavigate } = {}) {
+  const router = useRouter();
+  const [selectedProject, setSelectedProject] = useState(null);
+  const navigate = onNavigate || ((page) => router.push({ contact: '/contact' }[page] || '/'));
+  const selectProject = onSelectProject || setSelectedProject;
   const [filter, setFilter] = useState('All');
   const categories = ['All', 'Web Design', 'WordPress', 'Laravel'];
 
@@ -18,6 +24,7 @@ function PortfolioPage({ onSelectProject, onNavigate }) {
       : PORTFOLIO_PROJECTS.filter((p) => p.category === filter);
 
   return (
+    <>
     <div className="py-12 md:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         <div className="max-w-2xl">
@@ -56,7 +63,7 @@ function PortfolioPage({ onSelectProject, onNavigate }) {
         {filteredProjects.map((project) => (
           <div
             key={project.id}
-            onClick={() => onSelectProject(project)}
+            onClick={() => selectProject(project)}
             className="group rounded-3xl bg-[#101715] border border-[#22302B] hover:border-[#B8F34D]/60 overflow-hidden transition-all cursor-pointer flex flex-col justify-between"
           >
             <div>
@@ -136,13 +143,19 @@ function PortfolioPage({ onSelectProject, onNavigate }) {
         </div>
         <button
           type="button"
-          onClick={() => onNavigate('contact')}
+          onClick={() => navigate('contact')}
           className="px-6 py-3 rounded-xl bg-[#B8F34D] text-[#0B0F0E] text-sm font-semibold hover:bg-[#c8f76e] shrink-0 cursor-pointer"
         >
           Request a Walkthrough
         </button>
       </div>
     </div>
+    <ProjectModal
+      project={selectedProject}
+      onClose={() => setSelectedProject(null)}
+      onInquire={() => navigate('contact')}
+    />
+    </>
   );
 }
 

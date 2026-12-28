@@ -1,10 +1,13 @@
 'use client';
 import { BeyondTheScreenSection } from '@/components/shared/portfolio-shared';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { Compass, Code2, Bike, Trees, ArrowUpRight, ArrowRight, Sparkles, Layers, Cpu, Globe, CheckCircle2, AlertCircle, Menu, X, Terminal, Mountain, Clock, MapPin, Mail, ChevronRight, Sliders, Activity, Gauge, BookOpen, Send, ExternalLink, Filter, Sun, Wind, Zap, ShieldCheck, Workflow } from 'lucide-react';
 import { SERVICES_DATA, PORTFOLIO_PROJECTS, JOURNAL_POSTS, RIDE_LOGS, TICKER_ITEMS } from '@/data/portfolio-data';
 
-function AboutPage({ onNavigate }) {
+function AboutPage({ onNavigate } = {}) {
+  const router = useRouter();
+  const navigate = onNavigate || ((page) => router.push({ contact: '/contact' }[page] || '/'));
   const values = [
     {
       icon: Compass,
@@ -139,7 +142,7 @@ function AboutPage({ onNavigate }) {
         </p>
         <button
           type="button"
-          onClick={() => onNavigate('contact')}
+          onClick={() => navigate('contact')}
           className="mt-6 px-7 py-3.5 rounded-xl bg-[#B8F34D] text-[#0B0F0E] font-semibold text-sm inline-flex items-center gap-2 hover:bg-[#c8f76e] cursor-pointer"
         >
           <span>Start a Project Conversation</span>
