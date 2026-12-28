@@ -13,70 +13,136 @@ export const SERVICES_DATA = [
   {
     id: 'web-design',
     number: '01',
-    slug: 'Bespoke Web Design',
+    slug: 'Digital Experience Design',
     title: 'Web Design & Interactive UI Systems',
     tagline: 'Editorial clarity meets kinetic, curiosity-led interfaces.',
     accent: '#B8F34D',
     icon: Layers,
     summary:
-      'We design expressive digital flagships and component-driven design systems that feel tactile, unhurried, and unmistakably yours—never stamped from agency templates.',
+      'We create engaging websites and intuitive interfaces through thoughtful UX, distinctive design, and interactive elements, delivering seamless digital experiences that look great and work beautifully.',
     deliverables: [
-      'Brand-aligned Digital Art Direction & Editorial Grid Systems',
-      'Interactive Figma Prototypes & Tokenized Design Systems',
-      'Micro-interactions, Motion Choreography & Scroll Storytelling',
-      'WCAG-Conscious Typography, Color Contrast & Responsive Breakpoints',
-      'Conversion Architecture Built on Trust Rather Than Dark Patterns'
+      'Custom Website UI/UX Design & Visual Direction',
+      'User Journey Mapping, Wireframing & Interactive Prototyping',
+      'Component-Based UI Design & Reusable Design Systems',
+      'Responsive Layouts & Cross-Device Experiences',
+      'Micro-interactions, Motion Design & Interactive Elements'
     ],
-    stack: ['Figma', 'Design Tokens', 'Next.js UI', 'Tailwind CSS', 'SVG Motion'],
+    stack: ['HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'JavaScript', 'React.js', 'Next.js', 'Figma', 'SVG & Motion'],
     idealFor: 'Founders, outdoor & lifestyle brands, and product teams seeking a distinct visual soul.'
   },
   {
-    id: 'wordpress',
+    id: 'Custom Web Development',
     number: '02',
-    slug: 'Modern WordPress',
-    title: 'Custom WordPress Engineering',
+    slug: 'Custom Web Development',
+    title: 'Custom Website Development & CMS Solutions',
     tagline: 'Zero-bloat, block-native publishing built for speed and editorial joy.',
     accent: '#E58C4A',
     icon: Globe,
     summary:
-      'Forget sluggish page-builders and tangled plugin stacks. We engineer bespoke Gutenberg block systems and headless WordPress architectures that score 98+ on Core Web Vitals.',
+      'We build responsive, scalable, and easy-to-manage websites tailored to your business goals, combining modern development practices with flexible content management solutions.',
     deliverables: [
-      'Custom Block Themes & Bespoke React/ACF Gutenberg Blocks',
-      'Headless WordPress + Next.js Frontends via WPGraphQL / REST',
-      'Clean Editorial Workflows Tailored for Content & Marketing Teams',
-      'Technical SEO, Schema Markup & Sub-Second Asset Optimization',
-      'Hardened Security, Automated Backups & Migration from Legacy Builds'
+      'Custom WordPress Website Development',
+      'Custom Theme & Plugin Development',
+      'Business Websites & Corporate Website Development',
+      'Landing Pages & Portfolio Website Development',
+      'CMS Integration & Dynamic Content Management',
+      'Third-Party API & Custom Feature Integration'
     ],
-    stack: ['WordPress Core', 'Custom Gutenberg', 'PHP 8.3', 'WPGraphQL', 'Next.js'],
+    stack: ['WordPress', 'Laravel', 'PHP', 'React', 'Next.js', 'JavaScript', 'Python', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'MySQL', 'REST API', 'Git'],
     idealFor: 'Content-rich publications, studios, and growing organizations needing effortless publishing.'
   },
   {
-    id: 'laravel',
+    id: 'Frontend Development',
     number: '03',
-    slug: 'Laravel Engineering',
-    title: 'Laravel Web Applications & Platforms',
+    slug: 'Frontend Development',
+    title: 'Responsive Frontend & Modern Web Interfaces',
     tagline: 'Endurance-grade backend architecture for ambitious digital products.',
     accent: '#6EE7B7',
     icon: Cpu,
     summary:
-      'Like a well-paced century ride, resilient software relies on rhythm and clean mechanics. We build custom SaaS platforms, portals, and APIs with Laravel and modern reactive frontends.',
+      'We transform designs into fast, responsive, and interactive web interfaces using modern frontend technologies, frameworks, and development approaches. Our focus is on clean architecture, reusable components, seamless interactions, and consistent experiences across devices and browsers.',
     deliverables: [
-      'Custom SaaS Platforms, Client Portals & Booking Engines',
-      'RESTful & GraphQL API Architecture + Third-Party Integrations',
-      'Full-Stack Laravel + Next.js, Inertia.js, or Livewire Interfaces',
-      'Database Modeling, Queue Workers, Caching (Redis) & Test Suites',
-      'Long-Term Refactoring, Performance Audits & Scaling Stewardship'
+      'Pixel-Perfect Design-to-Code Implementation',
+      'Responsive & Mobile-First Development',
+      'Interactive UI Components & Dynamic Elements',
+      'Modern Frontend Framework & Library Integration',
+      'Cross-Browser & Cross-Device Compatibility',
+      'Frontend Performance & Code Optimization'
     ],
-    stack: ['Laravel 11', 'PHP 8.3', 'PostgreSQL', 'Redis', 'Next.js / Inertia'],
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Nuxt.js', 'Bootstrap', 'Tailwind CSS', 'Sass', 'jQuery', 'GSAP', 'Framer Motion', 'Inertia.js', 'Livewire', 'Vite', 'Webpack'],
+    idealFor: 'Startups and established businesses building custom workflows off-the-shelf tools cannot handle.'
+  },
+  {
+    id: 'Backend Development',
+    number: '04',
+    slug: 'Backend Development',
+    title: 'Backend Engineering & Web Application Systems',
+    tagline: 'Endurance-grade backend architecture for ambitious digital products.',
+    accent: '#6EE7B7',
+    icon: Cpu,
+    summary:
+      'We develop reliable backend systems that power websites and web applications, focusing on structured architecture, secure data handling, and efficient business logic.',
+    deliverables: [
+      'Custom Backend & Web Application Development',
+      'RESTful, GraphQL & Custom API Development',
+      'Database Architecture, Design & Management',
+      'User Authentication, Authorization & Access Control',
+      'Admin Dashboards & Backend Management Systems',
+      'E-commerce Logic & Custom Business Functionality'
+    ],
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'Nuxt.js', 'Bootstrap', 'Tailwind CSS', 'Sass', 'jQuery', 'GSAP', 'Framer Motion', 'Inertia.js', 'Livewire', 'Vite', 'Webpack'],
+    idealFor: 'Startups and established businesses building custom workflows off-the-shelf tools cannot handle.'
+  },
+  {
+    id: 'Performance & SEO',
+    number: '05',
+    slug: 'Performance & SEO',
+    title: 'Website Speed Optimization & Technical SEO',
+    tagline: 'Endurance-grade backend architecture for ambitious digital products.',
+    accent: '#6EE7B7',
+    icon: Cpu,
+    summary:
+      'We improve website performance, search visibility, and overall user experience through technical optimization, clean implementation, and search engine-friendly practices.',
+    deliverables: [
+      'Core Web Vitals Optimization',
+      'Website Loading Speed & Performance Improvement',
+      'Technical SEO Audits & Implementation',
+      'On-Page SEO & Content Structure Optimization',
+      'Image Compression & Asset Optimization',
+      'Caching, Minification & Server-Side Optimization'
+    ],
+    stack: ['Google Search Console', 'Google Analytics', 'Google Lighthouse', 'PageSpeed Insights', 'GTmetrix', 'Screaming Frog', 'Ahrefs', 'SEMrush', 'Google Tag Manager', 'Bing Webmaster Tools', 'Cloudflare', 'Schema.org', 'Yoast SEO', 'Rank Math', 'WP Rocket', 'LiteSpeed Cache'],
+    idealFor: 'Startups and established businesses building custom workflows off-the-shelf tools cannot handle.'
+  },
+  {
+    id: 'Website Maintenance',
+    number: '06',
+    slug: 'Website Maintenance',
+    title: 'Website Bug Fixing & Ongoing Maintenance',
+    tagline: 'Endurance-grade backend architecture for ambitious digital products.',
+    accent: '#6EE7B7',
+    icon: Cpu,
+    summary:
+      'We troubleshoot website issues, resolve technical errors, and maintain existing websites to keep them stable, secure, and functioning smoothly as your needs evolve.',
+    deliverables: [
+      'Website Bug Fixing & Technical Error Resolution',
+      'Frontend, Backend & Database Issue Troubleshooting',
+      'Responsive Layout & Cross-Device Compatibility Fixes',
+      'Plugin, Extension, Theme & Third-Party Conflict Resolution',
+      'Website Updates, Security & Compatibility Maintenance',
+      'Ongoing Website Maintenance & Technical Support'
+    ],
+    stack: ['WordPress', 'Laravel', 'PHP', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Vue.js', 'HTML5', 'CSS3', 'Bootstrap', 'Tailwind CSS', 'MySQL', 'PostgreSQL', 'Git', 'GitHub', 'Chrome DevTools', 'Postman', 'cPanel', 'Cloudflare', 'Docker', 'Composer', 'npm'],
     idealFor: 'Startups and established businesses building custom workflows off-the-shelf tools cannot handle.'
   }
+  
 ];
 
 export const PORTFOLIO_PROJECTS = [
   {
     id: 'medha-base',
     title: 'MedhaBase | School ERP & Academic Management Platform',
-    image: 'https://myadmin.makgr.com/uploads/project/zowbOFneYCQuLwlkGa1HnTKxrVWNlKcoWVmRrJjK.jpg',
+    image: 'images/portfolio/medhabase-project-snapshot.webp',
     category: 'Laravel',
     // secondaryTag: 'Next.js + Map Telemetry',
     year: '2026',
