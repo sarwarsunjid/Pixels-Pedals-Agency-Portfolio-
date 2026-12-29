@@ -1914,7 +1914,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost } = {}) {
           </div>
 
           {/* Right: Journal Highlights (Programming, Cycling, Nature) */}
-          <div className="lg:col-span-7 space-y-5">
+          {/* <div className="lg:col-span-7 space-y-5">
             <div className="flex items-center justify-between">
               <div>
                 <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#E58C4A]">
@@ -1960,7 +1960,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost } = {}) {
                 </div>
               ))}
             </div>
-          </div>
+          </div> */}
         </div>
       </section>
 

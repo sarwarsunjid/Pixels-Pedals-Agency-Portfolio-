@@ -13,10 +13,10 @@ import {
 
 const navItems = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
   { label: 'Services', href: '/services' },
   { label: 'Work', href: '/portfolio' },
   { label: 'Journal', href: '/journal' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
 
