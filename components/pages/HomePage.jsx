@@ -1886,7 +1886,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost } = {}) {
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1B2622]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left: Studio Ethos Snippet */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-[#101715] border border-[#23312C] p-7 sm:p-9">
+          {/* <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-[#101715] border border-[#23312C] p-7 sm:p-9">
             <div>
               <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#6EE7B7]">
                 03 // Studio Philosophy
@@ -1911,7 +1911,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost } = {}) {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
+          </div> */}
 
           {/* Right: Journal Highlights (Programming, Cycling, Nature) */}
           {/* <div className="lg:col-span-7 space-y-5">

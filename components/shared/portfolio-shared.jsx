@@ -893,45 +893,43 @@ function ArticleReaderModal({ post, onClose }) {
 }
 
 function ValidatedContactForm({ compact = false }) {
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     name: '',
     email: '',
     company: '',
-    service: 'Web Design',
-    budget: '$5k – $12k',
     timeline: '1–2 Months',
     details: ''
-  });
+  };
 
+  const [formData, setFormData] = useState(initialFormData);
   const [touched, setTouched] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-
-  const serviceOptions = [
-    'Web Design',
-    'WordPress',
-    'Laravel',
-    'Full Studio Partner'
-  ];
-
-  const budgetOptions = ['$3k – $5k', '$5k – $12k', '$12k – $25k', '$25k+'];
+  const [submitError, setSubmitError] = useState('');
 
   const validate = (values) => {
     const errs = {};
+
     if (!values.name || values.name.trim().length < 2) {
       errs.name = 'Please enter your name (at least 2 characters).';
     }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
     if (!values.email || !emailRegex.test(values.email.trim())) {
-      errs.email = 'Please provide a valid email address (e.g., alex@studio.com).';
+      errs.email =
+        'Please provide a valid email address (e.g., alex@studio.com).';
     }
-    if (!values.service) {
-      errs.service = 'Please choose a primary discipline.';
-    }
+
     if (!values.details || values.details.trim().length < 20) {
-      const remaining = Math.max(0, 20 - (values.details ? values.details.trim().length : 0));
+      const remaining = Math.max(
+        0,
+        20 - (values.details ? values.details.trim().length : 0)
+      );
+
       errs.details = `Tell us a bit more about your project (${remaining} more character${remaining === 1 ? '' : 's'} minimum).`;
     }
+
     return errs;
   };
 
@@ -939,66 +937,103 @@ function ValidatedContactForm({ compact = false }) {
   const isValid = Object.keys(errors).length === 0;
 
   const handleChange = (field, value) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value
+    }));
+
+    setSubmitError('');
   };
 
   const handleBlur = (field) => {
-    setTouched((prev) => ({ ...prev, [field]: true }));
+    setTouched((prev) => ({
+      ...prev,
+      [field]: true
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+
     setTouched({
       name: true,
       email: true,
-      service: true,
       details: true
     });
 
     if (!isValid) return;
 
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
+    setSubmitError('');
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || 'Unable to send your inquiry. Please try again.'
+        );
+      }
+
       setSubmitted(true);
-    }, 850);
+
+    } catch (error) {
+      console.error('Contact form submission error:', error);
+
+      setSubmitError(
+        error.message || 'Something went wrong. Please try again.'
+      );
+
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (submitted) {
     return (
       <div className="rounded-3xl bg-[#101815] border border-[#B8F34D]/50 p-8 sm:p-10 text-center">
+
         <div className="w-14 h-14 rounded-2xl bg-[#B8F34D]/15 border border-[#B8F34D]/40 flex items-center justify-center mx-auto mb-5">
           <CheckCircle2 className="w-7 h-7 text-[#B8F34D]" />
         </div>
+
         <span className="text-xs font-mono uppercase tracking-widest text-[#B8F34D]">
           DISPATCH RECEIVED // PIXPEDAL.COM
         </span>
+
         <h3 className="text-2xl sm:text-3xl font-semibold text-[#F3F1EC] mt-2">
           Thank you, {formData.name.trim()}!
         </h3>
+
         <p className="text-[#A8B3AD] max-w-md mx-auto mt-3 text-sm sm:text-base leading-relaxed">
-          Your inquiry regarding <strong className="text-[#F3F1EC]">{formData.service}</strong> ({formData.budget}) is in our studio logbook. We review every note personally—usually right after our morning ride—and reply within 1 business day.
+          Your inquiry is now in our studio logbook. We review every note
+          personally—usually right after our morning ride—and reply within
+          1 business day.
         </p>
+
         <div className="mt-7 pt-6 border-t border-[#1F2C27] flex flex-wrap items-center justify-center gap-4">
+
           <button
             type="button"
             onClick={() => {
               setSubmitted(false);
               setTouched({});
-              setFormData({
-                name: '',
-                email: '',
-                company: '',
-                service: 'Web Design',
-                budget: '$5k – $12k',
-                timeline: '1–2 Months',
-                details: ''
-              });
+              setFormData(initialFormData);
+              setSubmitError('');
             }}
             className="px-5 py-2.5 rounded-xl bg-[#1A2621] border border-[#2C3E37] text-sm text-[#F3F1EC] hover:border-[#B8F34D] cursor-pointer"
           >
             Send Another Inquiry
           </button>
+
         </div>
       </div>
     );
@@ -1010,41 +1045,19 @@ function ValidatedContactForm({ compact = false }) {
       noValidate
       className="rounded-3xl bg-[#101715] border border-[#22302B] p-6 sm:p-9 space-y-6"
     >
-      {/* Service Discipline Pills */}
-      <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F] mb-3">
-          01. What are we exploring together? *
-        </label>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          {serviceOptions.map((srv) => {
-            const active = formData.service === srv;
-            return (
-              <button
-                key={srv}
-                type="button"
-                onClick={() => handleChange('service', srv)}
-                className={`px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border text-center transition-all cursor-pointer ${
-                  active
-                    ? 'bg-[#B8F34D] text-[#0B0F0E] border-[#B8F34D] font-semibold shadow-sm'
-                    : 'bg-[#0C1210] text-[#C5CEC8] border-[#22312B] hover:border-[#3A5248]'
-                }`}
-              >
-                {srv}
-              </button>
-            );
-          })}
-        </div>
-      </div>
 
       {/* Name & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+        {/* Name */}
         <div>
           <label
             htmlFor="contact-name"
             className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F] mb-2"
           >
-            02. Your Name *
+            01. Your Name *
           </label>
+
           <input
             id="contact-name"
             type="text"
@@ -1060,6 +1073,7 @@ function ValidatedContactForm({ compact = false }) {
                 : 'border-[#23322C] focus:border-[#B8F34D]'
             }`}
           />
+
           {touched.name && errors.name && (
             <p className="mt-1.5 text-xs text-[#F87171] flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -1068,13 +1082,15 @@ function ValidatedContactForm({ compact = false }) {
           )}
         </div>
 
+        {/* Email */}
         <div>
           <label
             htmlFor="contact-email"
             className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F] mb-2"
           >
-            03. Email Address *
+            02. Email Address *
           </label>
+
           <input
             id="contact-email"
             type="email"
@@ -1090,6 +1106,7 @@ function ValidatedContactForm({ compact = false }) {
                 : 'border-[#23322C] focus:border-[#B8F34D]'
             }`}
           />
+
           {touched.email && errors.email && (
             <p className="mt-1.5 text-xs text-[#F87171] flex items-center gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 shrink-0" />
@@ -1097,69 +1114,54 @@ function ValidatedContactForm({ compact = false }) {
             </p>
           )}
         </div>
+
       </div>
 
-      {/* Optional Organization & Budget Selector */}
+      {/* Optional Organization */}
       {!compact && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div>
-            <label
-              htmlFor="contact-company"
-              className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F] mb-2"
-            >
-              04. Organization / Brand (Optional)
-            </label>
-            <input
-              id="contact-company"
-              type="text"
-              value={formData.company}
-              onChange={(e) => handleChange('company', e.target.value)}
-              placeholder="VeloTrail / Independent"
-              className="w-full px-4 py-3 rounded-xl bg-[#0B100E] border border-[#23322C] focus:border-[#B8F34D] text-sm text-[#F3F1EC] placeholder-[#596660] focus:outline-none"
-            />
-          </div>
+        <div>
+          <label
+            htmlFor="contact-company"
+            className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F] mb-2"
+          >
+            03. Organization / Brand (Optional)
+          </label>
 
-          <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F] mb-2">
-              05. Estimated Investment
-            </label>
-            <div className="grid grid-cols-2 gap-2">
-              {budgetOptions.map((b) => (
-                <button
-                  key={b}
-                  type="button"
-                  onClick={() => handleChange('budget', b)}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-mono border transition-colors cursor-pointer ${
-                    formData.budget === b
-                      ? 'bg-[#1D2B25] border-[#E58C4A] text-[#F3F1EC]'
-                      : 'bg-[#0B100E] border-[#23322C] text-[#9AA69F] hover:border-[#354B42]'
-                  }`}
-                >
-                  {b}
-                </button>
-              ))}
-            </div>
-          </div>
+          <input
+            id="contact-company"
+            type="text"
+            value={formData.company}
+            onChange={(e) => handleChange('company', e.target.value)}
+            placeholder="VeloTrail / Independent"
+            className="w-full px-4 py-3 rounded-xl bg-[#0B100E] border border-[#23322C] focus:border-[#B8F34D] text-sm text-[#F3F1EC] placeholder-[#596660] focus:outline-none"
+          />
         </div>
       )}
 
       {/* Project Details */}
       <div>
+
         <div className="flex items-center justify-between mb-2">
+
           <label
             htmlFor="contact-details"
             className="block text-xs font-mono uppercase tracking-wider text-[#9AA69F]"
           >
-            {compact ? '04.' : '06.'} Project Story, Goals &amp; Timeline *
+            {compact ? '03.' : '04.'} Project Story, Goals &amp; Timeline *
           </label>
+
           <span
             className={`text-[11px] font-mono ${
-              formData.details.trim().length >= 20 ? 'text-[#B8F34D]' : 'text-[#7C8A83]'
+              formData.details.trim().length >= 20
+                ? 'text-[#B8F34D]'
+                : 'text-[#7C8A83]'
             }`}
           >
             {formData.details.trim().length} / 20+ chars
           </span>
+
         </div>
+
         <textarea
           id="contact-details"
           rows={4}
@@ -1175,25 +1177,43 @@ function ValidatedContactForm({ compact = false }) {
               : 'border-[#23322C] focus:border-[#B8F34D]'
           }`}
         />
+
         {touched.details && errors.details && (
           <p className="mt-1.5 text-xs text-[#F87171] flex items-center gap-1.5">
             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
             <span>{errors.details}</span>
           </p>
         )}
+
       </div>
+
+      {/* Submission Error */}
+      {submitError && (
+        <div className="rounded-xl border border-[#F87171]/40 bg-[#F87171]/10 p-4">
+          <p className="text-sm text-[#F87171] flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            {submitError}
+          </p>
+        </div>
+      )}
 
       {/* Submit Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+
         <p className="text-xs text-[#8A9891] flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#B8F34D]" />
-          Direct studio reply from <span className="font-mono text-[#D0D7D2]">hello@pixpedal.com</span>
+          Direct studio reply from{' '}
+          <span className="font-mono text-[#D0D7D2]">
+            hello@pixpedal.com
+          </span>
         </p>
+
         <button
           type="submit"
           disabled={isSubmitting}
           className="px-7 py-3.5 rounded-xl bg-[#B8F34D] hover:bg-[#c8f96b] disabled:opacity-60 text-[#0B0F0E] font-semibold text-sm inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#B8F34D]/10"
         >
+
           {isSubmitting ? (
             <>
               <span className="w-4 h-4 border-2 border-[#0B0F0E] border-t-transparent rounded-full animate-spin" />
@@ -1205,10 +1225,14 @@ function ValidatedContactForm({ compact = false }) {
               <Send className="w-4 h-4" />
             </>
           )}
+
         </button>
+
       </div>
+
     </form>
   );
 }
+
 
 export { StudioPreloader, InteractiveOrbitalGraphic, ServicesTicker, BeyondTheScreenSection, ProjectModal, ArticleReaderModal, ValidatedContactForm };
