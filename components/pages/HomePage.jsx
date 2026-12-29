@@ -1880,7 +1880,7 @@ function HomePage({ onNavigate, onSelectProject, onSelectPost } = {}) {
       </section>
 
       {/* 5. BEYOND THE SCREEN — CYCLING & NATURE IDENTITY */}
-      <BeyondTheScreenSection onNavigate={navigate} />
+      {/* <BeyondTheScreenSection onNavigate={navigate} /> */}
 
       {/* 6. STUDIO STORY SNIPPET + JOURNAL HIGHLIGHTS */}
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#1B2622]">
